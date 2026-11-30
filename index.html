@@ -1,12 +1,18 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta name="google-site-verification" content="nUZ1CtICtdUTTr2Ag0kXAoJukNgr8nrAcCAGqp7_U8o" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#29251f" />
   <meta name="description" content="Erken dönem hadis papirüsleri, isnad ağları ve matbu kaynaklardaki paraleller için akademik araştırma veritabanı." />
-  <title>Hadis Papirüsleri Veri Tabanı</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hadis Papirüsleri Veritabanı" />
+  <meta property="og:description" content="Erken dönem hadis papirüsleri, isnad ağları ve matbu kaynaklardaki paraleller için akademik araştırma veritabanı." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_GB" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2329251f'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23d6b47d' font-family='serif'%3E%DB%9E%3C/text%3E%3C/svg%3E" />
+  <title>Hadis Papirüsleri Veritabanı</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +31,9 @@
     .tab-active { border-bottom:3px solid #a9783f; color:#6d4824; font-weight:700; background:#fbf5e9; }
     .tab-btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:3px solid #c69a5d; outline-offset:2px; }
     .tab-btn { border-bottom:3px solid transparent; }
-    .panel-card { box-shadow:0 8px 24px rgba(55,42,25,.045); }
-    .arabic-panel { background:linear-gradient(135deg,#fffaf0,#f8f0df); }
+    .stat-card { position:relative; overflow:hidden; transition:transform .2s ease,box-shadow .2s ease; }
+    .stat-card:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(61,45,25,.08); }
+    .stat-card:after { content:''; position:absolute; width:4rem; height:4rem; right:-1.5rem; bottom:-2rem; border:1px solid rgba(166,119,62,.18); border-radius:50%; }
     ::-webkit-scrollbar { width:8px;height:8px; }
     ::-webkit-scrollbar-track { background:#eee8dc; }
     ::-webkit-scrollbar-thumb { background:#c4b59b;border-radius:8px; }
@@ -38,27 +45,28 @@
     @keyframes fade-in { from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
     #detailModal { backdrop-filter:blur(4px); }
     @media(max-width:640px) { .arabic-text{font-size:1.3rem;line-height:2.1rem}.author-chip{border-radius:14px} }
+    @media print {
+      body.modal-open > *:not(#detailModal) { display:none !important; }
+      body.modal-open #detailModal { position:static !important; display:block !important; background:#fff !important; padding:0 !important; overflow:visible !important; backdrop-filter:none; }
+      body.modal-open #detailModal > div { max-height:none !important; overflow:visible !important; box-shadow:none !important; border:0 !important; max-width:none !important; }
+      body.modal-open #detailModal .sticky { position:static !important; background:#fff !important; color:#000 !important; border-bottom:1px solid #999; }
+      body.modal-open #detailModal .no-print { display:none !important; }
+      body.modal-open #detailModal #modalBelgeBadge { background:#eee !important; color:#000 !important; }
+    }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important} }
-    .site-nav .tab-btn, .guide-menu summary { min-height:44px; padding:.55rem .65rem; font-size:.875rem; line-height:1.25rem; }
-    .guide-menu { position:relative; margin-inline-start:auto; }
-    .guide-menu summary { cursor:pointer; line-height:1.65rem; }
-    .guide-menu summary:focus-visible { outline:3px solid #c69a5d; outline-offset:2px; }
-    .guide-menu[data-current] summary { color:#6d4824; font-weight:700; }
-    .guide-options { z-index:5; position:absolute; inset-inline-end:0; top:100%; width:max-content; max-width:calc(100vw - 2rem); padding:.25rem; }
-    .guide-options button { display:block; width:100%; text-align:start; }
-    .search-sample { font-family:Amiri,serif; font-size:1.1rem; line-height:1.6; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
   <header class="papyrus-header text-amber-50 shadow-md">
-    <div class="header-inner max-w-7xl mx-auto px-4 py-4 md:py-6">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
+    <div class="header-inner max-w-7xl mx-auto px-4 py-7 md:py-9">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div class="max-w-3xl">
-          <h1 class="text-2xl md:text-4xl font-bold tracking-tight text-amber-50">Hadis Papirüsleri Veri Tabanı</h1>
+          <div class="text-[10px] uppercase tracking-[.28em] text-amber-200/70 mb-2">Dijital araştırma platformu</div>
+          <h1 class="text-2xl md:text-4xl font-bold tracking-tight text-amber-50">Hadis Papirüsleri Veritabanı</h1>
           <p class="text-sm md:text-base text-amber-100/75 mt-2 leading-relaxed">Erken Dönem Papirüs Nüshaları, İsnad Ağları ve Matbu Paralel Sorgulama Sistemi</p>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 md:flex-col md:items-end">
+        <div class="flex flex-col items-start md:items-end gap-3">
         <label class="flex items-center gap-2 text-xs text-amber-100/80" for="languageSelect">
           <span aria-hidden="true">🌐</span><span data-i18n="Dil">Dil</span>
           <select id="languageSelect" class="rounded-lg border border-amber-200/40 bg-stone-900/70 text-amber-50 px-2.5 py-2 text-xs focus:ring-2 focus:ring-amber-300" aria-label="Dil seçimi">
@@ -71,35 +79,61 @@
         </div>
         </div>
       </div>
+      <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-amber-100/60">
+        <span>◈ Erken yazılı tanıklar</span><span>◈ İsnad ve metin karşılaştırması</span><span>◈ Matbu kaynaklarla paralel tarama</span>
+      </div>
     </div>
   </header>
 
-  <main id="mainContent" class="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 py-4 md:py-5 gap-4">
+  <main id="mainContent" class="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 py-7 gap-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
+      <div><p class="text-[10px] uppercase tracking-[.2em] text-stone-500">Araştırma ve keşif alanı</p><h2 class="text-lg font-bold text-stone-800">Veritabanına hoş geldiniz</h2></div>
+      <span class="text-xs text-stone-500">Akademik kullanım için hazırlanmıştır</span>
+    </div>
+
     <div id="alertBox" class="hidden p-4 rounded-xl border text-sm" role="status" aria-live="polite"></div>
 
-    <nav aria-label="Veri tabanı bölümleri" class="site-nav flex flex-wrap gap-x-2 gap-y-1 rounded-xl border border-amber-200/80 bg-white px-1">
-      <button type="button" aria-current="page" data-tab="hadisBul" class="tab-btn tab-active">Hadis Ara</button>
-      <button type="button" data-tab="belgeler" class="tab-btn text-gray-600">Belgeler</button>
-      <button type="button" data-tab="raviler" class="tab-btn text-gray-600">Râviler</button>
-      <details id="guideMenu" class="guide-menu">
-        <summary class="text-gray-600">Kılavuz</summary>
-        <div class="guide-options bg-white border border-amber-200 rounded-lg shadow-lg">
-          <button type="button" data-tab="kilavuz" class="tab-btn text-gray-600">İşaretler ve Kısaltmalar</button>
-          <button type="button" data-tab="atif" class="tab-btn text-gray-600">Atıf ve Kullanım Koşulları</button>
-        </div>
-      </details>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+      <div class="stat-card bg-white p-4 rounded-xl border border-amber-200/70 shadow-sm">
+        <div class="text-xs text-gray-500 font-medium">Toplam Belge</div>
+        <div id="statBelgeler" class="text-2xl font-bold text-amber-900 mt-1">—</div>
+      </div>
+      <div class="stat-card bg-white p-4 rounded-xl border border-amber-200/70 shadow-sm">
+        <div class="text-xs text-gray-500 font-medium">Toplam Rivayet</div>
+        <div id="statRivayetler" class="text-2xl font-bold text-amber-900 mt-1">—</div>
+      </div>
+      <div class="stat-card bg-white p-4 rounded-xl border border-amber-200/70 shadow-sm">
+        <div class="text-xs text-gray-500 font-medium">Matbu Paralel Kaydı</div>
+        <div id="statParaleller" class="text-2xl font-bold text-amber-900 mt-1">—</div>
+      </div>
+      <div class="stat-card bg-white p-4 rounded-xl border border-amber-200/70 shadow-sm">
+        <div class="text-xs text-gray-500 font-medium">Kayıtlı Râvi</div>
+        <div id="statRaviler" class="text-2xl font-bold text-amber-900 mt-1">—</div>
+      </div>
+      <div class="stat-card bg-white p-4 rounded-xl border border-amber-200/70 shadow-sm col-span-2 md:col-span-1">
+        <div class="text-xs text-gray-500 font-medium">Görüntüyle Kontrol Edilen</div>
+        <div id="statKontrol" class="text-2xl font-bold text-emerald-700 mt-1">—</div>
+      </div>
+    </div>
+
+    <nav aria-label="Veritabanı bölümleri" class="bg-white rounded-xl border border-amber-200/80 shadow-sm overflow-x-auto flex">
+      <button type="button" aria-current="page" data-tab="hadisBul" class="tab-btn tab-active px-5 py-3.5 text-sm whitespace-nowrap transition">🔍 Hadis Sorgula</button>
+      <button type="button" data-tab="belgeler" class="tab-btn px-5 py-3.5 text-sm text-gray-600 hover:bg-amber-50 whitespace-nowrap transition">🏺 Papirüs Belgeleri</button>
+      <button type="button" data-tab="raviler" class="tab-btn px-5 py-3.5 text-sm text-gray-600 hover:bg-amber-50 whitespace-nowrap transition">👤 Râviler & Tabakât</button>
+      <button type="button" data-tab="kilavuz" class="tab-btn px-5 py-3.5 text-sm text-gray-600 hover:bg-amber-50 whitespace-nowrap transition">ℹ️ İşaretler & Kısaltmalar</button>
+      <button type="button" data-tab="atif" class="tab-btn px-5 py-3.5 text-sm text-gray-600 hover:bg-amber-50 whitespace-nowrap transition">📌 Atıf & Kullanım Koşulları</button>
     </nav>
 
     <!-- 1. HADİS SORGULA -->
     <section id="tab-hadisBul" class="tab-panel space-y-5">
-      <div class="bg-white p-4 md:p-5 rounded-xl border border-amber-200/80 shadow-sm">
+      <div class="bg-white p-6 rounded-xl border border-amber-200/80 shadow-sm">
         <h2 class="text-lg font-bold text-gray-800 mb-1">Hadis Metni, İsnad veya İbare Sorgulama</h2>
         <p class="text-xs text-gray-600 mb-4">
           Matbu bir hadisten 2-5 kelimelik Arapça ibare yapıştırın (hareke, hemze, elif ve noktalama otomatik temizlenerek iskelet üzerinden aranır) veya Türkçe konu / râvi adı / rivayet kodu yazın.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-          <div class="md:col-span-5 relative">
+          <div class="md:col-span-6 relative">
             <input type="search" autocomplete="off" aria-label="Hadis metni, isnad veya ibare ara" id="hadisBulInput" placeholder="Arapça ibare (örn: من أحب أن يبسط) veya Türkçe kelime / kod..." class="w-full pl-4 pr-10 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-600 focus:border-amber-600 text-base" />
             <button id="clearHadisBul" class="hidden absolute right-3 top-3.5 text-gray-400 hover:text-gray-600 text-sm" aria-label="Temizle">✕</button>
           </div>
@@ -116,24 +150,24 @@
               <option value="Mk">Maktû (Mk)</option>
             </select>
           </div>
-          <div class="md:col-span-2">
-            <button type="button" id="resetFilters" class="w-full py-3 px-3 border border-gray-300 rounded-lg bg-white hover:bg-amber-50 text-sm text-gray-700" >Filtreleri temizle</button>
+          <div class="md:col-span-1">
+            <button id="resetFilters" class="w-full py-3 px-3 border border-gray-300 rounded-lg bg-white hover:bg-amber-50 text-sm text-gray-700" title="Tüm filtreleri sıfırla">Sıfırla</button>
           </div>
         </div>
 
         <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div id="skeletonRow" class="hidden text-gray-500">
-            Arama İskeleti: <span id="skeletonPreview" class="arabic-text text-sm font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">—</span>
+          <div class="text-gray-500">
+            Arama İskeleti: <span id="skeletonPreview" lang="ar" dir="rtl" class="arabic-text text-sm font-bold text-amber-900 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">—</span>
           </div>
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="text-gray-500">Örnek aramalar:</span>
-            <button type="button" class="sample-query search-sample inline-flex items-center px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200" lang="ar" dir="rtl" data-q="يبسط له في رزقه">يبسط له في رزقه</button>
-            <button type="button" class="sample-query inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200" data-q="كل ذي حق حقه"><span class="search-sample" lang="ar" dir="rtl">كل ذي حق حقه</span><span class="font-sans text-[11px] bg-amber-200/70 text-amber-950 px-1.5 py-0.5 rounded">Matbu paralel örneği</span></button>
-            <button type="button" class="sample-query inline-flex items-center px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200" data-q="Zührî">Zührî</button>
+            <button lang="ar" dir="rtl" class="sample-query px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200 arabic-text text-xs" data-q="من أحب أن يبسط">من أحب أن يبسط</button>
+            <button lang="ar" dir="rtl" class="sample-query px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200 arabic-text text-xs" data-q="إذا أخصبت الأرض">إذا أخصبت الأرض</button>
+            <button class="sample-query px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200" data-q="Sıla-i rahim">Sıla-i rahim</button>
+            <button class="sample-query px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 rounded border border-amber-200" data-q="Zührî">Zührî</button>
           </div>
         </div>
       </div>
-
 
       <div id="hadisBulAnchor" class="flex flex-wrap items-center justify-between gap-2">
         <h3 id="hadisBulCount" class="text-sm font-semibold text-gray-700">Sorgu bekleniyor...</h3>
@@ -197,7 +231,7 @@
         <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl">
           <div class="font-semibold text-amber-950 mb-1">Önerilen Akademik Atıf</div>
           <p class="font-mono text-xs text-gray-800">
-            Hüseyin Akgün, <em>Hadis Papirüsleri Veri Tabanı</em> (Web Sorgu Arayüzü, erişim tarihi: <span id="accessDate"></span>).
+            Hüseyin Akgün, <em>Hadis Papirüsleri Veritabanı</em> (Web Sorgu Arayüzü, erişim tarihi: <span id="accessDate"></span>).
           </p>
         </div>
         <ul class="list-disc pl-5 space-y-1.5">
@@ -208,33 +242,11 @@
       </div>
     </section>
 
-    <div class="stats-strip flex flex-wrap gap-x-5 gap-y-2 border-t border-amber-200 pt-3">
-      <div class="flex items-baseline gap-2">
-        <div class="text-xs text-gray-500 font-medium">Toplam Belge</div>
-        <div id="statBelgeler" class="text-sm font-bold text-amber-900">—</div>
-      </div>
-      <div class="flex items-baseline gap-2">
-        <div class="text-xs text-gray-500 font-medium">Toplam Rivayet</div>
-        <div id="statRivayetler" class="text-sm font-bold text-amber-900">—</div>
-      </div>
-      <div class="flex items-baseline gap-2">
-        <div class="text-xs text-gray-500 font-medium">Matbu Paralel Kaydı</div>
-        <div id="statParaleller" class="text-sm font-bold text-amber-900">—</div>
-      </div>
-      <div class="flex items-baseline gap-2">
-        <div class="text-xs text-gray-500 font-medium">Kayıtlı Râvi</div>
-        <div id="statRaviler" class="text-sm font-bold text-amber-900">—</div>
-      </div>
-      <div class="flex items-baseline gap-2">
-        <div class="text-xs text-gray-500 font-medium">Görüntüyle Kontrol Edilen</div>
-        <div id="statKontrol" class="text-sm font-bold text-emerald-700">—</div>
-      </div>
-    </div>
   </main>
 
   <footer class="bg-[#211e19] text-stone-300 mt-10">
     <div class="max-w-7xl mx-auto px-4 py-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div><div class="text-sm font-semibold text-amber-100">Hadis Papirüsleri Veri Tabanı</div><p class="text-[11px] text-stone-400 mt-1">Erken dönem hadis yazılı tanıklarına yönelik dijital araştırma aracı</p></div>
+      <div><div class="text-sm font-semibold text-amber-100">Hadis Papirüsleri Veritabanı</div><p class="text-[11px] text-stone-400 mt-1">Erken dönem hadis yazılı tanıklarına yönelik dijital araştırma aracı</p></div>
       <div class="md:text-right"><div class="text-[10px] uppercase tracking-[.18em] text-stone-500">Hazırlayan</div><div class="text-sm font-semibold text-amber-100">Prof. Dr. Hüseyin Akgün</div><div class="text-[10px] text-stone-500 mt-1">© <span id="footerYear"></span> · Akademik kullanım</div></div>
     </div>
   </footer>
@@ -247,7 +259,11 @@
           <span id="modalBelgeBadge" class="text-xs bg-amber-700 px-2 py-0.5 rounded font-medium"></span>
           <h3 id="modalTitle" class="text-lg font-bold mt-1">Rivayet Detayı</h3>
         </div>
-        <button id="closeModalBtn" class="text-amber-200 hover:text-white text-2xl leading-none" aria-label="Kapat">&times;</button>
+        <div class="flex items-center gap-2 no-print">
+          <button id="copyLinkBtn" type="button" class="text-xs border border-amber-300/50 hover:bg-amber-900 px-2.5 py-1.5 rounded-lg">Bağlantıyı kopyala</button>
+          <button id="printBtn" type="button" class="text-xs border border-amber-300/50 hover:bg-amber-900 px-2.5 py-1.5 rounded-lg">Yazdır / PDF</button>
+          <button id="closeModalBtn" class="text-amber-200 hover:text-white text-2xl leading-none ml-1" aria-label="Kapat">&times;</button>
+        </div>
       </div>
       <div id="modalBody" class="p-6 space-y-6"></div>
     </div>
@@ -260,7 +276,7 @@
     // is intentionally preserved; only interface labels and explanatory text are translated.
     const UI_EN = {
       'Dijital araştırma platformu':'Digital research platform',
-      'Hadis Papirüsleri Veri Tabanı':'Hadith Papyri Database',
+      'Hadis Papirüsleri Veritabanı':'Hadith Papyri Database',
       'Erken Dönem Papirüs Nüshaları, İsnad Ağları ve Matbu Paralel Sorgulama Sistemi':'A research tool for early papyrus witnesses, isnād networks, and printed parallels',
       'Hazırlayan':'Prepared by',
       'Dil':'Language',
@@ -293,35 +309,9 @@
       'Tüm filtreleri sıfırla':'Reset all filters',
       'Sıfırla':'Reset',
       'Arama İskeleti:':'Search Skeleton:',
-      'Hadis Ara':'Search Hadith',
-      'Belgeler':'Documents',
-      'Râviler':'Narrators',
-      'Kılavuz':'Guide',
-      'İşaretler ve Kısaltmalar':'Symbols and Abbreviations',
-      'Atıf ve Kullanım Koşulları':'Citation and Terms of Use',
-      'Veri tabanı bölümleri':'Database sections',
-      'Filtreleri temizle':'Clear filters',
-      'Matbu paralel örneği':'Printed parallel example',
-      'Künye kopyala':'Copy citation details',
-      'Belgeye git':'Open document',
-      'Künye kopyalandı.':'Citation details copied.',
-      'Künyeyi seçip kopyalayın.':'Select and copy the citation details.',
-      'Belge kodu':'Document ID',
-      'Rivayet kodu':'Report ID',
-      'Yüz/satır':'Side/line',
-      'Papirüs metninde eşleşme':'Match in papyrus text',
       'Örnek aramalar:':'Example searches:',
-      'Tamamlama dayanağı':'Completion basis',
-      'Lafız karşılaştırması yok':'No wording comparison',
-      'Atıf (lafız belirtilmemiş)':'Citation (wording unspecified)',
-      'Kontrol edilecek':'To be checked',
-      'Belge görüntüsüyle kontrol edildi':'Verified against document image',
-      'Modern neşirden aynen alındı':'Copied directly from modern edition',
-      'Eski neşirden aynen alındı; görüntüyle karşılaştırılmadı':'Copied directly from older edition; not compared with image',
-      'Yazarın görüntüden okuması (neşir yok)':'Author’s reading from image (no edition)',
       'Sıla-i rahim':'Maintaining family ties',
       'Sorgu bekleniyor...':'Waiting for a search...',
-      'Sorgu yapılamadı.':'Search could not be completed.',
       'kelime eşleşmesi':'word match',
       'İsnad Zinciri:':'Isnād Chain:',
       'Kontrol:':'Verification:',
@@ -335,6 +325,7 @@
       'Veritabanı:':'Database:',
       'Vefat':'Died',
       'Rivayet İncelemesi':'Report Analysis',
+      'Cilt/S.:':'Vol./p.:',
       'No:':'No.:',
       'Sayfa':'Page',
       'Web Sorgu Arayüzü':'Web Search Interface',
@@ -367,7 +358,7 @@
       'Rivayet ve paralel verileri getiriliyor...':'Loading report and parallel data...',
       'İsnad (Papirüsteki Okuma)':'Isnād (Reading on the Papyrus)',
       'Transkripsiyon:':'Transcription:',
-      "Tarafü'l-Hadîs (papirüs)":"Hadith Incipit (Papyrus)",
+      "Tarafü'l-Hadîs (Arapça)":"Hadith Incipit (Arabic)",
       'Başın Kaynağı:':'Source of the Incipit:',
       'Filolojik ve Neşir Bilgileri':'Philological and Editorial Information',
       'Neşirdeki No:':'Edition No.:',
@@ -401,6 +392,10 @@
       'Sunucudan beklenen JSON biçiminde yanıt alınamadı. API dağıtımını kontrol edin.':'The server did not return the expected JSON response. Check the API deployment.',
       'Sorgu başarısız oldu.':'The search failed.',
       'İncele & Paraleller →':'Details & Parallels →',
+      'Bağlantıyı kopyala':'Copy link',
+      'Bağlantı kopyalandı':'Link copied',
+      'Yazdır / PDF':'Print / PDF',
+      'Bu Râviyi İsnadlarda Ara →':'Search This Transmitter in Isnāds →',
       'Papirüsteki İsnad':'Isnād on the Papyrus',
       'Aramanızla eşleşen papirüs rivayeti bulunamadı. Daha kısa bir ibare (2-3 kelime) veya farklı bir anahtar kelime deneyin.':'No papyrus report matches your search. Try a shorter phrase (2–3 words) or a different keyword.',
       'Sunucu yanıtı alınamadı (HTTP':'The server did not respond (HTTP',
@@ -413,7 +408,8 @@
       'Papirüs belgesi ara':'Search papyrus documents',
       'Râvi ara':'Search transmitters',
       'Hazırlayan Prof. Dr. Hüseyin Akgün':'Prepared by Prof. Dr. Hüseyin Akgün',
-      'Erken dönem hadis papirüsleri, isnad ağları ve matbu kaynaklardaki paraleller için akademik araştırma veritabanı.':'An academic research database of early hadith papyri, isnād networks, and parallels in printed sources.'
+      'Erken dönem hadis papirüsleri, isnad ağları ve matbu kaynaklardaki paraleller için akademik araştırma veritabanı.':'An academic research database of early hadith papyri, isnād networks, and parallels in printed sources.',
+      'Sorgu bekleniyor...':'Waiting for a search...'
     };
     // Şablon içindeki dinamik metinler için doğrudan çeviri (gözlemciye bağımlı kalmaz).
     function t(trText) { return currentLanguage === 'en' && UI_EN[trText] ? UI_EN[trText] : trText; }
@@ -422,31 +418,27 @@
     let currentLanguage = 'tr';
     const UI_TR = Object.fromEntries(Object.entries(UI_EN).map(([tr, en]) => [en, tr]));
     function translateValue(value) {
-      const trimmed = value.trim();
       if (currentLanguage === 'tr') {
         if (Object.prototype.hasOwnProperty.call(UI_TR, value)) return UI_TR[value];
-        if (trimmed && Object.prototype.hasOwnProperty.call(UI_TR, trimmed)) return value.replace(trimmed, UI_TR[trimmed]);
         return value.replace(/← Previous/g, '← Önceki').replace(/Next →/g, 'Sonraki →')
           .replace(/(\d+) reports found/g, '$1 rivayet bulundu')
           .replace(/showing (\d+)–(\d+)/g, '$1–$2 arası gösteriliyor')
           .replace(/Page (\d+)\/(\d+)/g, 'Sayfa $1/$2')
-          .replace(/Searching\.\.\.|Loading English results…/g, 'Sorgulanıyor...')
+          .replace(/Searching\.\.\./g, 'Sorgulanıyor...')
           .replace(/Search could not be completed\./g, 'Sorgu yapılamadı.');
       }
       if (Object.prototype.hasOwnProperty.call(UI_EN, value)) return UI_EN[value];
-      if (trimmed && Object.prototype.hasOwnProperty.call(UI_EN, trimmed)) return value.replace(trimmed, UI_EN[trimmed]);
       let translated = value;
       translated = translated.replace(/(\d+) rivayet bulundu/g, '$1 reports found')
         .replace(/(\d+) belge/g, '$1 documents').replace(/(\d+) râvi/g, '$1 transmitters')
         .replace(/(\d+)–(\d+) arası gösteriliyor/g, 'showing $1–$2')
         .replace(/Sayfa (\d+)\/(\d+)/g, 'Page $1/$2')
         .replace(/Sorgulanıyor\.\.\./g, 'Searching...')
-        .replace(/Sorgu yapılamadı\./g, 'Search could not be completed.')
-        .replace(/Web Sorgu Arayüzü/g, 'Web Search Interface')
-        .replace(/erişim tarihi:/g, 'accessed:')
-        .replace(/Akademik kullanım/g, 'Academic use')
-        .replace(/Veriler yüklenemedi: /g, 'Unable to load data: ')
-        .replace(/Sunucu yanıtı alınamadı \(HTTP/g, 'The server did not respond (HTTP');
+        .replace(/Sorgu yapılamadı\./g, 'Search could not be completed.');
+      // Translate known interface phrases embedded in generated result templates.
+      Object.keys(UI_EN).sort((a,b) => b.length-a.length).forEach(source => {
+        if (source.length > 3 && translated.includes(source)) translated = translated.split(source).join(UI_EN[source]);
+      });
       return translated;
     }
     function translateNode(node) {
@@ -471,7 +463,7 @@
     function setLanguage(language) {
       currentLanguage = language === 'en' ? 'en' : 'tr';
       document.documentElement.lang = currentLanguage;
-      document.title = currentLanguage === 'en' ? 'Hadith Papyri Database' : 'Hadis Papirüsleri Veri Tabanı';
+      document.title = currentLanguage === 'en' ? 'Hadith Papyri Database' : 'Hadis Papirüsleri Veritabanı';
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) {
         if (!metaDesc.dataset.tr) metaDesc.dataset.tr = metaDesc.content;
@@ -525,18 +517,12 @@
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function hasText(val) {
-      const s = String(val ?? '').trim();
-      return s !== '' && s !== '—' && s !== '-' && s !== '–';
-    }
-
     function toArabicSkeleton(text) {
       if (!text) return '';
       return String(text)
         .replace(/[ً-ٰٟ]/g, '')
         .replace(/ـ/g, '')
-        .replace(/[\[\]\(\)\{\}<>«»"“”'؟?\\]/g, '')
-        .replace(/[،؛\.,!:\-—–…\/|∗†‡]/g, ' ')
+        .replace(/[\[\]\(\)\{\}«»"“”'،؛؟\.,!:\-—–…∗†‡]/g, ' ')
         .replace(/[أإآاٱء]/g, '')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
@@ -555,9 +541,16 @@
     }
     function hideAlert() { document.getElementById('alertBox').classList.add('hidden'); }
 
+    // Değişmeyen istekler (istatistik, belge/râvi listesi, kaynaklar, detay) dil + parametre anahtarıyla
+    // bellekte tutulur; "search" her seferinde sunucuya gider.
+    const apiCache = new Map();
+    const CACHEABLE_ACTIONS = new Set(['stats', 'belgeler', 'raviler', 'kaynaklar', 'detail']);
     async function callAPI(paramsObj) {
       const url = new URL(API_URL);
       paramsObj = { ...paramsObj, lang: currentLanguage };
+      const cacheKey = CACHEABLE_ACTIONS.has(paramsObj.action)
+        ? JSON.stringify(Object.entries(paramsObj).sort()) : null;
+      if (cacheKey && apiCache.has(cacheKey)) return apiCache.get(cacheKey);
       Object.entries(paramsObj).forEach(([k, v]) => {
         if (v !== undefined && v !== null && String(v) !== '') url.searchParams.set(k, String(v));
       });
@@ -570,6 +563,7 @@
         if (!contentType.includes('application/json')) throw new Error('Sunucudan beklenen JSON biçiminde yanıt alınamadı. API dağıtımını kontrol edin.');
         const data = await res.json();
         if (!data || data.ok !== true) throw new Error(data?.error || 'Sorgu başarısız oldu.');
+        if (cacheKey) apiCache.set(cacheKey, data);
         return data;
       } catch (err) {
         if (err.name === 'AbortError') throw new Error('İstek zaman aşımına uğradı. Lütfen bağlantınızı kontrol edip yeniden deneyin.');
@@ -614,6 +608,40 @@
       mk(currentLanguage === 'en' ? 'Next →' : 'Sonraki →', page + 1, { disabled: page === totalPages });
     }
 
+    function optionExists(select, value) { return [...select.options].some(o => o.value === value); }
+    function ensureOption(select, value) {
+      if (value && !optionExists(select, value)) select.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`);
+      if (value) select.value = value;
+    }
+
+    /* ---------- URL ile paylaşım ---------- */
+    // Adres: ?tab=belgeler&q=...&sehir=... | ?q=...&belge=...&tur=...&page=2 | ?code=OI17627-02 | &lang=en
+    function currentTab() { return document.querySelector('.tab-btn[aria-current="page"]')?.dataset.tab || 'hadisBul'; }
+    function buildUrlParams() {
+      const p = new URLSearchParams();
+      const tab = currentTab();
+      const put = (k, v) => { if (v) p.set(k, v); };
+      if (tab !== 'hadisBul') p.set('tab', tab);
+      if (tab === 'hadisBul') {
+        put('q', hadisBulInput.value.trim());
+        put('belge', document.getElementById('hadisBulBelgeFilter').value);
+        put('tur', document.getElementById('hadisBulTurFilter').value);
+        if (currentPage > 1) p.set('page', String(currentPage));
+      } else if (tab === 'belgeler') {
+        put('q', document.getElementById('belgeSearch').value.trim());
+        put('sehir', document.getElementById('belgeSehirFilter').value);
+      } else if (tab === 'raviler') {
+        put('q', document.getElementById('raviSearch').value.trim());
+      }
+      if (currentLanguage === 'en') p.set('lang', 'en');
+      if (!modal.classList.contains('hidden') && activeDetailCode) p.set('code', activeDetailCode);
+      return p;
+    }
+    function urlWithState() { const u = new URL(location.href); u.search = buildUrlParams().toString(); u.hash = ''; return u; }
+    function syncUrl() {
+      try { const u = urlWithState(); history.replaceState(history.state, '', u.pathname + u.search); } catch (_) { /* bazı ortamlarda kapalı olabilir */ }
+    }
+
     /* ---------- İstatistik & filtreler ---------- */
     async function loadStatsAndFilters() {
       try {
@@ -627,10 +655,12 @@
 
         const hbBelge = document.getElementById('hadisBulBelgeFilter');
         (data.belgeKodlari || []).forEach(c => {
+          if (optionExists(hbBelge, c)) return;
           hbBelge.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`);
         });
         const belgeSehir = document.getElementById('belgeSehirFilter');
         (data.sehirler || []).forEach(sec => {
+          if (optionExists(belgeSehir, sec)) return;
           belgeSehir.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(sec)}">${escapeHtml(sec)}</option>`);
         });
       } catch (err) {
@@ -651,31 +681,14 @@
         btn.setAttribute('aria-current','page');
 
         const target = btn.dataset.tab;
-        const guide = document.getElementById('guideMenu');
-        const fromGuide = guide.contains(btn);
-        guide.toggleAttribute('data-current', fromGuide);
-        if (guide.open) {
-          guide.open = false;
-          if (fromGuide) guide.querySelector('summary').focus();
-        }
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById('tab-' + target).classList.remove('hidden');
 
         if (target === 'belgeler' && !loadedTabs.belgeler) { loadedTabs.belgeler = true; renderBelgeler(); }
         else if (target === 'raviler' && !loadedTabs.raviler) { loadedTabs.raviler = true; renderRaviler(); }
         else if (target === 'kilavuz' && !loadedTabs.kilavuz) { loadedTabs.kilavuz = true; renderKilavuz(); }
+        syncUrl();
       });
-    });
-
-    const guideMenu = document.getElementById('guideMenu');
-    document.addEventListener('click', e => {
-      if (guideMenu.open && !guideMenu.contains(e.target)) guideMenu.open = false;
-    });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && guideMenu.open) {
-        guideMenu.open = false;
-        guideMenu.querySelector('summary').focus();
-      }
     });
 
     /* ---------- 1. HADİS SORGULA ---------- */
@@ -684,9 +697,7 @@
     const skeletonPreview = document.getElementById('skeletonPreview');
 
     function updateSkeleton(q) {
-      const skeleton = /[؀-ۿ]/.test(q) ? toArabicSkeleton(q) : '';
-      skeletonPreview.textContent = skeleton;
-      document.getElementById('skeletonRow').classList.toggle('hidden', !skeleton);
+      skeletonPreview.textContent = /[؀-ۿ]/.test(q) ? (toArabicSkeleton(q) || '—') : '—';
     }
 
     hadisBulInput.addEventListener('input', () => {
@@ -711,15 +722,16 @@
     document.getElementById('hadisBulBelgeFilter').addEventListener('change', () => runHadisBul(1));
     document.getElementById('hadisBulTurFilter').addEventListener('change', () => runHadisBul(1));
     document.getElementById('resetFilters').addEventListener('click', () => {
-      clearTimeout(searchTimer);
+      hadisBulInput.value = '';
+      clearHadisBul.classList.add('hidden');
       document.getElementById('hadisBulBelgeFilter').value = '';
       document.getElementById('hadisBulTurFilter').value = '';
+      updateSkeleton('');
       runHadisBul(1);
     });
 
     document.querySelectorAll('.sample-query').forEach(btn => {
       btn.addEventListener('click', () => {
-        clearTimeout(searchTimer);
         hadisBulInput.value = btn.dataset.q;
         clearHadisBul.classList.remove('hidden');
         updateSkeleton(btn.dataset.q);
@@ -733,11 +745,7 @@
       ).join('');
     }
 
-    function rivayetCard(r, query) {
-      const normalizedQuery = /[؀-ۿ]/.test(query) ? toArabicSkeleton(query) : '';
-      const attestedText = String(r.tarafArapca || '').split(/\[[^\]]*\]|\([^)]*\)|[…]+/u);
-      const inPapyrus = normalizedQuery && /^papirüs(?:\b|\s|$)/iu.test(String(r.basinKaynagi || '').trim())
-        && attestedText.some(part => (' ' + toArabicSkeleton(part) + ' ').includes(' ' + normalizedQuery + ' '));
+    function rivayetCard(r) {
       return `
         <div class="bg-white p-5 rounded-xl border border-amber-200/90 shadow-sm hover:border-amber-500 transition">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-100">
@@ -755,24 +763,23 @@
           </div>
 
           <div class="mt-3 space-y-2">
-            <div class="bg-amber-50/60 p-3 rounded-lg border border-amber-200/60">
-              <div class="flex flex-wrap justify-between items-center gap-2 mb-0.5">
-                <span class="text-[11px] font-semibold text-amber-800 uppercase">${t("Tarafü'l-Hadîs (Metin)")}</span>
-                <span class="text-[11px] text-gray-500">${t('Başın kaynağı:')} ${escapeHtml(r.basinKaynagi || '-')}</span>
-              </div>
-              <div class="arabic-text text-gray-900 font-bold" lang="ar" dir="rtl">${escapeHtml(r.tarafArapca || '—')}</div>
-            </div>
-            ${inPapyrus ? `<span class="inline-block text-xs font-medium text-emerald-800 bg-emerald-50 rounded px-2 py-1">${t('Papirüs metninde eşleşme')}</span>` : ''}
             ${r.isnadArapca ? `
               <div class="bg-stone-50 p-2.5 rounded-lg border border-stone-200/70">
                 <div class="text-[11px] font-semibold text-stone-500 uppercase mb-0.5">${t('Papirüsteki İsnad')}</div>
-                <div class="arabic-text text-stone-700 text-lg">${escapeHtml(r.isnadArapca)}</div>
+                <div lang="ar" dir="rtl" class="arabic-text text-stone-700 text-lg">${escapeHtml(r.isnadArapca)}</div>
               </div>` : ''}
-
+            <div class="bg-amber-50/60 p-3 rounded-lg border border-amber-200/60">
+              <div class="flex justify-between items-center mb-0.5">
+                <span class="text-[11px] font-semibold text-amber-800 uppercase">${t("Tarafü'l-Hadîs (Metin)")}</span>
+                <span class="text-[11px] text-gray-500">${t('Başın kaynağı:')} ${escapeHtml(r.basinKaynagi || '-')}</span>
+              </div>
+              <div lang="ar" dir="rtl" class="arabic-text text-gray-900 font-bold">${escapeHtml(r.tarafArapca || '—')}</div>
+            </div>
           </div>
 
           <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
             <div><strong>${t('İsnad Zinciri:')}</strong> ${escapeHtml(r.isnadTranskripsiyon || '—')}</div>
+            <div><strong>${t('Kontrol:')}</strong> ${escapeHtml(r.kontrolDuzeyi || '—')}</div>
           </div>
         </div>`;
     }
@@ -792,7 +799,8 @@
       const container = document.getElementById('hadisBulResults');
       const pager = document.getElementById('hadisBulPager');
 
-      countEl.textContent = currentLanguage === 'en' ? 'Loading English results…' : 'Sorgulanıyor...';
+      syncUrl();
+      countEl.textContent = 'Sorgulanıyor...';
       container.setAttribute('aria-busy','true');
       container.innerHTML = loadingCards();
       pager.innerHTML = '';
@@ -821,7 +829,7 @@
           return;
         }
 
-        container.innerHTML = matches.map(record => rivayetCard(record, q)).join('');
+        container.innerHTML = matches.map(rivayetCard).join('');
         container.setAttribute('aria-busy','false');
         buildPager(pager, page, totalPages, p => {
           runHadisBul(p);
@@ -831,14 +839,14 @@
       } catch (err) {
         if (seq !== searchSeq) return;
         container.setAttribute('aria-busy','false');
-        countEl.textContent = t('Sorgu yapılamadı.');
+        countEl.textContent = 'Sorgu yapılamadı.';
         container.innerHTML = `<div class="bg-white p-6 rounded-xl border border-red-200 text-red-700 text-sm">${escapeHtml(err.message)}</div>`;
       }
     }
 
     document.getElementById('hadisBulResults').addEventListener('click', e => {
       const btn = e.target.closest('.detail-btn');
-      if (btn) openRivayetModal(btn.dataset.code);
+      if (btn) openRivayetModal(btn.dataset.code, 'push');
     });
 
     /* ---------- Kart ızgaraları (Belgeler / Râviler) ---------- */
@@ -867,37 +875,17 @@
     document.getElementById('belgeSehirFilter').addEventListener('change', renderBelgeler);
     document.getElementById('belgeSearch').addEventListener('keydown', e => { if (e.key === 'Enter') renderBelgeler(); });
 
-    function parseDigitalImage(belge) {
-      const raw = String(belge['Dijital görüntü'] ?? belge['Dijital Görüntü'] ?? '').trim();
-      if (!raw || raw === '—' || raw === '-') return { url: '', raw: '' };
-
-      const withoutCatalog = raw.split(/\bkatalog\s*:|\bdclp\s*\/\s*tm\b/iu, 1)[0];
-      const unavailable = /(?:çevrimiçi |dijital )?görüntü\s+(?:yok\b|bulunamadı\b|tespit edilmedi\b)|no (?:online |digital )?image\b/iu;
-      if (unavailable.test(withoutCatalog)) return { url: '', raw };
-
-      const candidates = withoutCatalog.match(/(?:https?:\/\/|(?:[a-z0-9-]+\.)+(?:edu|org|ac\.at|fr|de|uk|info|com|net)\/)[^\s<>"|]+/gi) || [];
-      for (const candidate of candidates) {
-        try {
-          const cleaned = candidate.replace(/[),.;\]]+$/u, '');
-          const normalized = /^https?:\/\//i.test(cleaned) ? cleaned : 'https://' + cleaned;
-          const url = new URL(normalized);
-          if (!url.username && !url.password) return { url: url.href, raw };
-        } catch (_) {
-          // Try the next address if this one is malformed.
-        }
-      }
-      return { url: '', raw };
-    }
-
     function belgeCard(b) {
-      const { url: imgUrl, raw: rawImgUrl } = parseDigitalImage(b);
+      const rawImgUrl = String(b['Dijital görüntü'] || '').trim();
+      let imgUrl = '';
+      try { const parsed = new URL(rawImgUrl); if (parsed.protocol === 'https:' || parsed.protocol === 'http:') imgUrl = parsed.href; } catch (_) { /* geçersiz bağlantı gösterilmez */ }
       return `
         <div class="bg-white p-5 rounded-xl border border-amber-200/90 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-start justify-between gap-2">
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2 py-0.5 rounded">${escapeHtml(b['Belge kodu'])}</span>
-                ${String(b['Kitapta incelendi'] || '').includes('†') ? `<span class="ml-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${currentLanguage === 'en' ? '† Examined' : '† İncelendi'}</span>` : ''}
+                ${b['Kitapta incelendi (†)'] ? `<span class="ml-1 text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${currentLanguage === 'en' ? '† Examined' : '† İncelendi'}</span>` : ''}
                 <h3 class="text-base font-bold text-gray-900 mt-1.5">${escapeHtml(b['Koleksiyon'] || b['Belge kodu'])}</h3>
                 <p class="text-xs text-gray-500">${escapeHtml(b['Şehir'])} • ${currentLanguage === 'en' ? 'Inventory:' : 'Envanter:'} ${escapeHtml(b['Envanter'] || '-')}</p>
               </div>
@@ -907,44 +895,34 @@
               <div><strong>${currentLanguage === 'en' ? 'Contents:' : 'Muhteva:'}</strong> ${escapeHtml(b['Muhteva'] || '—')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Material / Format:' : 'Malzeme / Biçim:'}</strong> ${escapeHtml(b['Malzeme'] || '-')} / ${escapeHtml(b['Biçim'] || '-')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Edition:' : 'Neşir:'}</strong> ${escapeHtml(b['Neşir'] || '—')}</div>
-              <div><strong>${currentLanguage === 'en' ? 'Number of reports:' : 'Rivayet Sayısı:'}</strong> ${t('Ek 1:')} ${escapeHtml(b['Ek 1 rivayet sayısı'] || '-')} | ${t('Veritabanı:')} ${escapeHtml(b['Veritabanı rivayet sayısı'] || '0')}</div>
-              ${hasText(b['Not']) ? `<div class="text-gray-600 pt-1 border-t border-stone-200"><strong>${t('Not:')}</strong> ${escapeHtml(b['Not'])}</div>` : ''}
+              <div><strong>${currentLanguage === 'en' ? 'Number of reports:' : 'Rivayet Sayısı:'}</strong> ${t('Ek 1:')} ${escapeHtml(b['Rivayet sayısı (Ek 1)'] || '-')} | ${t('Veritabanı:')} ${escapeHtml(b['Veritabanındaki rivayet satırı'] || '0')}</div>
+              ${b['Not'] ? `<div class="text-gray-600 pt-1 border-t border-stone-200"><strong>${t('Not:')}</strong> ${escapeHtml(b['Not'])}</div>` : ''}
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
             <button data-belge="${escapeHtml(b['Belge kodu'])}" class="belge-filter-btn text-xs font-semibold text-amber-800 hover:text-amber-950">${t('Bu Belgedeki Rivayetleri Sorgula →')}</button>
-            ${imgUrl
-              ? `<a href="${escapeHtml(imgUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(rawImgUrl)}" class="text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded">${t('Dijital Görüntü ↗')}</a>`
-              : (hasText(rawImgUrl)
-                  ? `<div class="flex flex-col items-end gap-1 max-w-[65%] text-right">
-                       <button type="button" disabled aria-disabled="true" title="${escapeHtml(rawImgUrl)}" class="text-xs font-medium bg-stone-100 text-stone-400 border border-stone-200 px-2.5 py-1 rounded cursor-not-allowed select-none">${currentLanguage === 'en' ? 'No Digital Image' : 'Dijital Görüntü Yok'}</button>
-                       <span class="text-[11px] text-gray-500 leading-snug">${escapeHtml(rawImgUrl)}</span>
-                     </div>`
-                  : `<button type="button" disabled aria-disabled="true" class="text-xs font-medium bg-stone-100 text-stone-400 border border-stone-200 px-2.5 py-1 rounded cursor-not-allowed select-none">${currentLanguage === 'en' ? 'No Digital Image' : 'Dijital Görüntü Yok'}</button>`)}
+            ${imgUrl ? `<a href="${escapeHtml(imgUrl)}" target="_blank" rel="noopener" class="text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded">${t('Dijital Görüntü ↗')}</a>` : ''}
           </div>
         </div>`;
     }
 
-    let belgelerRequest = 0;
     async function renderBelgeler() {
-      const request = ++belgelerRequest;
       const q = document.getElementById('belgeSearch').value.trim();
       const sehir = document.getElementById('belgeSehirFilter').value;
       const grid = document.getElementById('belgelerGrid');
-      grid.innerHTML = `<p class="text-sm text-gray-500">${currentLanguage === 'en' ? 'Loading documents in English…' : 'Belgeler yükleniyor...'}</p>`;
+      syncUrl();
+      grid.innerHTML = `<p class="text-sm text-gray-500">Belgeler yükleniyor...</p>`;
       document.getElementById('belgelerPager').innerHTML = '';
       try {
         const data = await callAPI({ action: 'belgeler', q, sehir });
-        if (request !== belgelerRequest) return;
         gridState.belgeler = { items: data.items || [], page: 1 };
         if (gridState.belgeler.items.length === 0) {
           document.getElementById('belgelerCount').textContent = '';
-          grid.innerHTML = `<p class="text-sm text-gray-500">${t('Eşleşen belge bulunamadı.')}</p>`;
+          grid.innerHTML = `<p class="text-sm text-gray-500">Eşleşen belge bulunamadı.</p>`;
           return;
         }
         renderGrid('belgeler', 'belgelerGrid', 'belgelerCount', 'belgelerPager', belgeCard, 'belge');
       } catch (err) {
-        if (request !== belgelerRequest) return;
         grid.innerHTML = `<p class="text-sm text-red-600">${escapeHtml(err.message)}</p>`;
       }
     }
@@ -964,44 +942,55 @@
     document.getElementById('raviSearchBtn').addEventListener('click', renderRaviler);
     document.getElementById('raviSearch').addEventListener('keydown', e => { if (e.key === 'Enter') renderRaviler(); });
 
+    document.getElementById('ravilerGrid').addEventListener('click', e => {
+      const btn = e.target.closest('.ravi-search-btn');
+      if (!btn) return;
+      document.querySelector('[data-tab="hadisBul"]').click();
+      hadisBulInput.value = btn.dataset.ravi;
+      clearHadisBul.classList.remove('hidden');
+      document.getElementById('hadisBulBelgeFilter').value = '';
+      document.getElementById('hadisBulTurFilter').value = '';
+      updateSkeleton(btn.dataset.ravi);
+      runHadisBul(1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     function raviCard(r) {
       return `
         <div class="bg-white p-5 rounded-xl border border-amber-200/90 shadow-sm space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
               <h3 class="font-bold text-gray-900 text-base">${escapeHtml(r['Standart yazım'])}</h3>
-              ${hasText(r['Varyant yazımlar']) ? `<div class="text-xs text-gray-500">${currentLanguage === 'en' ? 'Variant spellings:' : 'Varyantlar:'} ${escapeHtml(r['Varyant yazımlar'])}</div>` : ''}
+              <button type="button" data-ravi="${escapeHtml(r['Standart yazım'])}" class="ravi-search-btn text-xs font-semibold text-amber-800 hover:text-amber-950 mt-0.5">${t('Bu Râviyi İsnadlarda Ara →')}</button>
+              ${r['Varyant yazımlar'] ? `<div class="text-xs text-gray-500">${currentLanguage === 'en' ? 'Variant spellings:' : 'Varyantlar:'} ${escapeHtml(r['Varyant yazımlar'])}</div>` : ''}
             </div>
-            <span class="text-xs font-semibold bg-amber-100 text-amber-950 px-2 py-1 rounded whitespace-nowrap">${currentLanguage === 'en' ? 'd.' : 'v.'} ${escapeHtml(r['Vefat (h./m.)'] || '?')}</span>
+            <span class="text-xs font-semibold bg-amber-100 text-amber-950 px-2 py-1 rounded whitespace-nowrap>${currentLanguage === 'en' ? 'd.' : 'v.'} ${escapeHtml(r['Vefat (h./m.)'] || '?')}</span>
           </div>
           <div class="text-xs text-gray-700 space-y-1 bg-stone-50 p-3 rounded-lg">
             <div><strong>${currentLanguage === 'en' ? 'Region:' : 'Bölge:'}</strong> ${escapeHtml(r['Bölge'] || '—')}</div>
             <div><strong>${currentLanguage === 'en' ? 'Taqrīb (Ibn Ḥajar):' : 'Takrîb (İbn Hacer):'}</strong> ${escapeHtml(r['Takrîb (İbn Hacer)'] || '—')}</div>
-            <div><strong>${currentLanguage === 'en' ? 'Documents in which it appears:' : 'Geçtiği Belgeler:'}</strong> <span class="text-amber-900 font-medium">${escapeHtml(r['Geçtiği belgeler'] || '—')}</span></div>
+            <div><strong>${currentLanguage === 'en' ? 'Documents in which it appears:' : 'Geçtiği Belgeler:'}</strong> <span class="text-amber-900 font-medium">${escapeHtml(r['Papirüs isnadlarında geçtiği belgeler (rivayet; otomatik, aday eşleşme)'] || '—')}</span></div>
           </div>
-          ${hasText(r['Kaynak / not']) ? `<div class="text-xs text-gray-500">${escapeHtml(r['Kaynak / not'])}</div>` : ''}
+          ${r['Kaynak / not'] ? `<div class="text-xs text-gray-500">${escapeHtml(r['Kaynak / not'])}</div>` : ''}
         </div>`;
     }
 
-    let ravilerRequest = 0;
     async function renderRaviler() {
-      const request = ++ravilerRequest;
       const q = document.getElementById('raviSearch').value.trim();
       const grid = document.getElementById('ravilerGrid');
-      grid.innerHTML = `<p class="text-sm text-gray-500">${currentLanguage === 'en' ? 'Loading narrator records in English…' : 'Râviler yükleniyor...'}</p>`;
+      syncUrl();
+      grid.innerHTML = `<p class="text-sm text-gray-500">Râviler yükleniyor...</p>`;
       document.getElementById('ravilerPager').innerHTML = '';
       try {
         const data = await callAPI({ action: 'raviler', q });
-        if (request !== ravilerRequest) return;
         gridState.raviler = { items: data.items || [], page: 1 };
         if (gridState.raviler.items.length === 0) {
           document.getElementById('ravilerCount').textContent = '';
-          grid.innerHTML = `<p class="text-sm text-gray-500">${t('Eşleşen râvi bulunamadı.')}</p>`;
+          grid.innerHTML = `<p class="text-sm text-gray-500">Eşleşen râvi bulunamadı.</p>`;
           return;
         }
         renderGrid('raviler', 'ravilerGrid', 'ravilerCount', 'ravilerPager', raviCard, 'râvi');
       } catch (err) {
-        if (request !== ravilerRequest) return;
         grid.innerHTML = `<p class="text-sm text-red-600">${escapeHtml(err.message)}</p>`;
       }
     }
@@ -1028,13 +1017,37 @@
     let modalReturnFocus = null;
     let detailRequestSeq = 0;
     let activeDetailCode = '';
-    function closeModal() { modal.classList.add('hidden'); document.body.style.overflow = ''; if (modalReturnFocus?.focus) modalReturnFocus.focus(); }
+    function hideModalUI() {
+      modal.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+      document.body.style.overflow = '';
+      if (modalReturnFocus?.focus) modalReturnFocus.focus();
+    }
+    function closeModal() {
+      const viaHistory = !!(history.state && history.state.modal);
+      hideModalUI();
+      // Modal geçmişe eklenmişse Geri ile aynı yola dön; değilse adresi yerinde güncelle
+      if (viaHistory) history.back(); else syncUrl();
+    }
+    window.addEventListener('popstate', () => {
+      const code = new URLSearchParams(location.search).get('code');
+      if (code) openRivayetModal(code, 'none');
+      else if (!modal.classList.contains('hidden')) hideModalUI();
+    });
+    document.getElementById('copyLinkBtn').addEventListener('click', async e => {
+      const btn = e.currentTarget, link = urlWithState().href;
+      try { await navigator.clipboard.writeText(link); }
+      catch (_) { const ta = document.createElement('textarea'); ta.value = link; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (__) {} ta.remove(); }
+      btn.textContent = 'Bağlantı kopyalandı';
+      setTimeout(() => { btn.textContent = 'Bağlantıyı kopyala'; }, 1600);
+    });
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
     document.getElementById('closeModalBtn').addEventListener('click', closeModal);
     modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
       if (e.key === 'Tab' && !modal.classList.contains('hidden')) {
-        const focusable = [...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]):not(.hidden),[tabindex]:not([tabindex="-1"])')];
+        const focusable = [...modal.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')];
         if (!focusable.length) return;
         const first = focusable[0], last = focusable[focusable.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -1042,28 +1055,21 @@
       }
     });
 
-    function buildRecordCitation(r, belge, code) {
-      const fields = [
-        ['Belge kodu', r['Belge kodu'] || belge['Belge kodu']],
-        ['Rivayet kodu', r['Rivayet kodu'] || code],
-        ['Yüz/satır', r['Yüz/satır']],
-        ['Neşirdeki No:', r['Neşirdeki no.']],
-        ['Neşir:', belge['Neşir'] || r['Okuma']]
-      ];
-      return fields.filter(([, value]) => hasText(value))
-        .map(([label, value]) => t(label).replace(/:$/, '') + ' — ' + value).join('\n');
-    }
-
-    async function openRivayetModal(rivayetKodu) {
+    // mode: 'push' = geçmişe yeni kayıt (Geri modalı kapatır), 'replace' = adresi güncelle, 'none' = adrese dokunma
+    async function openRivayetModal(rivayetKodu, mode = 'none') {
       activeDetailCode = rivayetKodu;
       const requestSeq = ++detailRequestSeq;
-      modalReturnFocus = document.activeElement;
+      if (modal.classList.contains('hidden')) modalReturnFocus = document.activeElement;
       modal.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+      if (mode === 'push') {
+        try { const u = urlWithState(); history.pushState({ modal: 1 }, '', u.pathname + u.search); } catch (_) {}
+      } else if (mode === 'replace') syncUrl();
       document.body.style.overflow = 'hidden';
       document.getElementById('closeModalBtn').focus();
       document.getElementById('modalBelgeBadge').textContent = rivayetKodu;
       document.getElementById('modalTitle').textContent = t('Yükleniyor...');
-      document.getElementById('modalBody').innerHTML = `<p class="text-sm text-gray-500">${currentLanguage === 'en' ? 'Loading report details and parallels in English…' : t('Rivayet ve paralel verileri getiriliyor...')}</p>`;
+      document.getElementById('modalBody').innerHTML = `<p class="text-sm text-gray-500">${t('Rivayet ve paralel verileri getiriliyor...')}</p>`;
 
       try {
         const data = await callAPI({ action: 'detail', code: rivayetKodu });
@@ -1071,31 +1077,23 @@
         const r = data.rivayet || {};
         const belge = data.belge || {};
         const paraleller = data.paraleller || [];
-        const documentCode = r['Belge kodu'] || belge['Belge kodu'];
 
         document.getElementById('modalBelgeBadge').textContent = `${r['Belge kodu'] || ''} • ${r['Yüz/satır'] || ''}`;
         document.getElementById('modalTitle').textContent = `${r['Rivayet kodu'] || rivayetKodu} — ${r['Konu'] || t('Rivayet İncelemesi')}`;
 
         document.getElementById('modalBody').innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="copyRecordCitation" type="button" class="px-3 py-2 rounded-lg bg-amber-800 text-white text-sm font-medium">${t('Künye kopyala')}</button>
-            ${hasText(documentCode) ? `<button id="openRecordDocument" type="button" class="px-3 py-2 rounded-lg border border-amber-200 text-amber-900 text-sm font-medium">${t('Belgeye git')}</button>` : ''}
-            <span id="citationStatus" role="status" class="text-sm text-stone-700"></span>
-            <textarea id="citationFallback" readonly rows="4" class="hidden w-full p-2 border border-stone-300 rounded text-sm" aria-label="${t('Künye kopyala')}"></textarea>
-          </div>
           <div class="space-y-3">
             <div class="bg-stone-50 p-4 rounded-xl border border-stone-200">
               <div class="text-xs font-bold text-stone-500 uppercase mb-1">${t('İsnad (Papirüsteki Okuma)')}</div>
-              <div class="arabic-text text-stone-800">${escapeHtml(r['İsnad (papirüs)'] || '—')}</div>
+              <div lang="ar" dir="rtl" class="arabic-text text-stone-800">${escapeHtml(r['İsnad (Arapça, papirüsteki okuma)'] || '—')}</div>
               <div class="text-xs text-stone-600 mt-2 pt-2 border-t border-stone-200"><strong>${t('Transkripsiyon:')}</strong> ${escapeHtml(r['İsnad (transkripsiyon)'] || '—')}</div>
             </div>
             <div class="bg-amber-50 p-4 rounded-xl border border-amber-200">
               <div class="flex justify-between text-xs font-bold text-amber-900 uppercase mb-1">
-                <span>${t("Tarafü'l-Hadîs (papirüs)")}</span>
+                <span>${t("Tarafü'l-Hadîs (Arapça)")}</span>
                 <span>${t('Başın Kaynağı:')} ${escapeHtml(r['Başın kaynağı'] || '-')}</span>
               </div>
-              <div class="arabic-text text-gray-950 font-bold">${escapeHtml(r["Tarafü'l-hadîs (papirüs)"] || '—')}</div>
-              ${hasText(r['Tamamlama']) ? `<div class="text-xs text-stone-700 pt-2 border-t border-amber-200"><strong>${t('Tamamlama Usulü:')}</strong> ${escapeHtml(r['Tamamlama'])}</div>` : ''}
+              <div lang="ar" dir="rtl" class="arabic-text text-gray-950 font-bold">${escapeHtml(r["Tarafü'l-hadîs (Arapça)"] || '—')}</div>
             </div>
           </div>
 
@@ -1104,8 +1102,9 @@
               <h4 class="font-bold text-gray-800 text-sm mb-2">${t('Filolojik ve Neşir Bilgileri')}</h4>
               <div><strong>${t('Neşirdeki No:')}</strong> ${escapeHtml(r['Neşirdeki no.'] || '—')}</div>
               <div><strong>${t('Kâil / Sahâbî:')}</strong> ${escapeHtml(r['Kâil'] || '—')}</div>
-              <div><strong>${t('Rivayet Türü:')}</strong> ${escapeHtml(r['Tür'] || '—')}</div>
+              <div><strong>${t('Rivayet Türü:')}</strong> ${escapeHtml(r['Tür (M/Mv/Mk)'] || '—')}</div>
               <div><strong>${t('Esas Okuma:')}</strong> ${escapeHtml(r['Okuma'] || '—')}</div>
+              <div><strong>${t('Tamamlama Usulü:')}</strong> ${escapeHtml(r['Tamamlama'] || '—')}</div>
               <div><strong>${t('Kontrol Durumu:')}</strong> ${escapeHtml(r['Kontrol durumu'] || '—')} (${escapeHtml(r['Kontrol düzeyi'] || '-')})</div>
             </div>
             <div class="bg-white p-4 rounded-xl border border-gray-200 space-y-1.5">
@@ -1115,27 +1114,10 @@
               <div><strong>${t('Tarihin Kaynağı:')}</strong> ${escapeHtml(belge['Tarihin kaynağı'] || '—')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Material / Format:' : 'Malzeme / Biçim:'}</strong> ${escapeHtml(belge['Malzeme'] || '-')} / ${escapeHtml(belge['Biçim'] || '-')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Contents:' : 'Muhteva:'}</strong> ${escapeHtml(belge['Muhteva'] || '—')}</div>
-              ${(() => {
-                const img = parseDigitalImage(belge);
-                const label = currentLanguage === 'en' ? 'Digital Image / Plate:' : 'Dijital Görüntü / Levha:';
-                if (img.url) {
-                  return `<div class="pt-1.5 border-t border-gray-100 flex items-center justify-between gap-2">
-                    <strong>${label}</strong>
-                    <a href="${escapeHtml(img.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(img.raw)}" class="inline-flex items-center font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 px-2.5 py-1 rounded transition">${t('Dijital Görüntü ↗')}</a>
-                  </div>`;
-                }
-                return `<div class="pt-1.5 border-t border-gray-100 space-y-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <strong>${label}</strong>
-                    <button type="button" disabled aria-disabled="true" class="inline-flex items-center font-medium bg-stone-100 text-stone-400 border border-stone-200 px-2.5 py-1 rounded cursor-not-allowed select-none">${currentLanguage === 'en' ? 'No Digital Image' : 'Dijital Görüntü Yok'}</button>
-                  </div>
-                  ${img.raw ? `<div class="text-gray-600">${escapeHtml(img.raw)}</div>` : ''}
-                </div>`;
-              })()}
             </div>
           </div>
 
-          ${hasText(r['Not']) ? `
+          ${r['Not'] ? `
             <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-xs text-blue-950">
               <strong>${t('Araştırma Notu:')}</strong> ${escapeHtml(r['Not'])}
             </div>` : ''}
@@ -1150,47 +1132,48 @@
                       <span class="font-bold text-amber-950 text-sm">${escapeHtml(p['Eser'] || '')}</span>
                       <span class="bg-white px-2 py-0.5 rounded border border-gray-300 font-medium">${t('Cilt/S.:')} ${escapeHtml(p['Cilt/sayfa'] || '-')} | ${currentLanguage === 'en' ? 'No.:' : 'No:'} <strong>${escapeHtml(p['Numara'] || '-')}</strong></span>
                     </div>
-                    <div><strong>${t('Ortak Râvi / Tarik:')}</strong> ${escapeHtml(p['Kesişme noktası'] || '—')}</div>
+                    <div><strong>${t('Ortak Râvi / Tarik:')}</strong> ${escapeHtml(p['Kesişme noktası (ortak râvi / tarik)'] || '—')}</div>
                     <div><strong>${t('Lafız İlişkisi:')}</strong> <span class="text-emerald-800 font-medium">${escapeHtml(p['Lafız ilişkisi'] || '—')}</span></div>
-                    ${hasText(p['Not']) ? `<div class="text-gray-600 pt-1"><strong>${t('Not:')}</strong> ${escapeHtml(p['Not'])}</div>` : ''}
+                    ${p['Not'] ? `<div class="text-gray-600 pt-1"><strong>${t('Not:')}</strong> ${escapeHtml(p['Not'])}</div>` : ''}
                   </div>`).join('')}
               </div>`}
           </div>`;
-
-        document.getElementById('copyRecordCitation').addEventListener('click', async () => {
-          const citation = buildRecordCitation(r, belge, rivayetKodu);
-          const status = document.getElementById('citationStatus');
-          const fallback = document.getElementById('citationFallback');
-          try {
-            await navigator.clipboard.writeText(citation);
-            status.textContent = t('Künye kopyalandı.');
-          } catch (_) {
-            if (!fallback.isConnected || modal.classList.contains('hidden')) return;
-            fallback.value = citation;
-            fallback.classList.remove('hidden');
-            fallback.focus();
-            fallback.select();
-            status.textContent = t('Künyeyi seçip kopyalayın.');
-          }
-        });
-        document.getElementById('openRecordDocument')?.addEventListener('click', () => {
-          closeModal();
-          const query = document.getElementById('belgeSearch');
-          query.value = documentCode;
-          document.getElementById('belgeSehirFilter').value = '';
-          loadedTabs.belgeler = true;
-          document.querySelector('[data-tab="belgeler"]').click();
-          renderBelgeler();
-          query.focus();
-        });
       } catch (err) {
         if (requestSeq !== detailRequestSeq || modal.classList.contains('hidden')) return;
         document.getElementById('modalBody').innerHTML = `<p class="text-sm text-red-600">${escapeHtml(err.message)}</p>`;
       }
     }
 
-    loadStatsAndFilters();
-    runHadisBul(1);
+    (function initFromUrl() {
+      const p = new URLSearchParams(location.search);
+      const lang = p.get('lang');
+      if ((lang === 'en' || lang === 'tr') && lang !== currentLanguage) setLanguage(lang);
+
+      const tab = p.get('tab');
+      const q = p.get('q') || '';
+      let page = parseInt(p.get('page') || '1', 10);
+      if (isNaN(page) || page < 1) page = 1;
+
+      if (tab === 'belgeler') {
+        document.getElementById('belgeSearch').value = q;
+        ensureOption(document.getElementById('belgeSehirFilter'), p.get('sehir'));
+      } else if (tab === 'raviler') {
+        document.getElementById('raviSearch').value = q;
+      } else {
+        hadisBulInput.value = q;
+        clearHadisBul.classList.toggle('hidden', !q);
+        updateSkeleton(q);
+        ensureOption(document.getElementById('hadisBulBelgeFilter'), p.get('belge'));
+        const tur = p.get('tur');
+        if (['M', 'Mv', 'Mk'].includes(tur)) document.getElementById('hadisBulTurFilter').value = tur;
+      }
+      if (['belgeler', 'raviler', 'kilavuz', 'atif'].includes(tab)) document.querySelector(`[data-tab="${tab}"]`).click();
+
+      loadStatsAndFilters();
+      runHadisBul(page);
+      const code = (p.get('code') || '').trim();
+      if (code) openRivayetModal(code, 'replace');
+    })();
   </script>
 </body>
 </html>
