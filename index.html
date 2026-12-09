@@ -45,6 +45,8 @@
     .tab-panel { animation:fade-in .22s ease-out; }
     @keyframes fade-in { from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
     #detailModal { backdrop-filter:blur(4px); }
+    .note-link { color:#1d4ed8; text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere; }
+    .note-link:hover { color:#1e40af; }
     @media(max-width:640px) { .arabic-text{font-size:1.3rem;line-height:2.1rem}.author-chip{border-radius:14px} }
     @media print {
       body.modal-open > *:not(#detailModal) { display:none !important; }
@@ -1012,6 +1014,34 @@
       return '';
     }
 
+    function linkifyText(raw) {
+      const text = String(raw ?? '');
+      if (!text) return '';
+      const urlRe = /https?:\/\/[^\s<>"'()]+/g;
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = urlRe.exec(text)) !== null) {
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        let rawUrl = match[0];
+        let trailing = '';
+        while (rawUrl.length > 0 && /[.,;:!?\]]$/.test(rawUrl)) {
+          trailing = rawUrl.slice(-1) + trailing;
+          rawUrl = rawUrl.slice(0, -1);
+        }
+        const safeUrl = safeHttpUrl(rawUrl);
+        if (safeUrl) {
+          out += `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="note-link">${escapeHtml(rawUrl)}</a>`;
+        } else {
+          out += escapeHtml(rawUrl);
+        }
+        out += escapeHtml(trailing);
+        lastIndex = urlRe.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
     function belgeCard(b) {
       const imgUrl = safeHttpUrl(b['Dijital görüntü']);
       return `
@@ -1031,7 +1061,7 @@
               <div><strong>${currentLanguage === 'en' ? 'Material / Format:' : 'Malzeme / Biçim:'}</strong> ${escapeHtml(b['Malzeme'] || '-')} / ${escapeHtml(b['Biçim'] || '-')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Edition:' : 'Neşir:'}</strong> ${escapeHtml(b['Neşir'] || '—')}</div>
               <div><strong>${currentLanguage === 'en' ? 'Number of reports:' : 'Rivayet Sayısı:'}</strong> ${t('Ek 1:')} ${escapeHtml(b['Ek 1 rivayet sayısı'] || b['Rivayet sayısı (Ek 1)'] || '-')} | ${t('Veritabanı:')} ${escapeHtml(b['Veritabanı rivayet sayısı'] || b['Veritabanındaki rivayet satırı'] || '0')}</div>
-              ${b['Not'] ? `<div class="text-gray-600 pt-1 border-t border-stone-200"><strong>${t('Not:')}</strong> ${escapeHtml(b['Not'])}</div>` : ''}
+              ${b['Not'] ? `<div class="text-gray-600 pt-1 border-t border-stone-200"><strong>${t('Not:')}</strong> ${linkifyText(b['Not'])}</div>` : ''}
             </div>
           </div>
           <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
@@ -1318,7 +1348,7 @@
 
           ${r['Not'] ? `
             <div class="bg-blue-50/70 p-4 rounded-xl border border-blue-200 text-xs text-blue-950">
-              <strong>${t('Araştırma Notu:')}</strong> ${escapeHtml(r['Not'])}
+              <strong>${t('Araştırma Notu:')}</strong> ${linkifyText(r['Not'])}
             </div>` : ''}
 
           <div>
@@ -1333,7 +1363,7 @@
                     </div>
                     <div><strong>${t('Ortak Râvi / Tarîk:')}</strong> ${escapeHtml(p['Kesişme noktası'] || p['Kesişme noktası (ortak râvi / tarik)'] || '—')}</div>
                     <div><strong>${t('Lafız İlişkisi:')}</strong> <span class="text-emerald-800 font-medium">${escapeHtml(p['Lafız ilişkisi'] || '—')}</span></div>
-                    ${p['Not'] ? `<div class="text-gray-600 pt-1"><strong>${t('Not:')}</strong> ${escapeHtml(p['Not'])}</div>` : ''}
+                    ${p['Not'] ? `<div class="text-gray-600 pt-1"><strong>${t('Not:')}</strong> ${linkifyText(p['Not'])}</div>` : ''}
                   </div>`).join('')}
               </div>`}
           </div>`;
