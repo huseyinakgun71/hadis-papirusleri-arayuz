@@ -42,6 +42,7 @@
     .skeleton { background:linear-gradient(90deg,#f1ede4 25%,#e8e1d1 50%,#f1ede4 75%);background-size:200% 100%;animation:shimmer 1.2s infinite; }
     @keyframes shimmer { 0%{background-position:200% 0}100%{background-position:-200% 0} }
     .page-btn { min-width:2.25rem; }
+    #hadisBulInput::-webkit-search-cancel-button { -webkit-appearance:none; display:none; }
     .tab-panel { animation:fade-in .22s ease-out; }
     @keyframes fade-in { from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)} }
     #detailModal { backdrop-filter:blur(4px); }
@@ -92,7 +93,7 @@
   <main id="mainContent" class="flex-1 flex flex-col max-w-7xl w-full mx-auto px-4 py-7 gap-6">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-1">
       <div><p class="text-[10px] uppercase tracking-[.2em] text-stone-500">Hadis papirüsleri için dijital rehber</p><h2 class="text-lg font-bold text-stone-800">Matbu hadisten papirüse</h2></div>
-      <span class="text-xs text-stone-500">Akademik kullanım için yapay zeka desteği ile hazırlanmıştır</span>
+      <span class="text-xs text-stone-500">Akademik kullanım için yapay zekâ desteği ile hazırlanmıştır</span>
     </div>
 
     <div id="alertBox" class="hidden p-4 rounded-xl border text-sm" role="status" aria-live="polite"></div>
@@ -248,7 +249,7 @@
         </div>
         <ul class="list-disc pl-5 space-y-1.5">
           <li>Bu arayüz, öğrencilerin ve araştırmacıların ilgili rivayet, isnad, belge ve paralel kayıtlarını sorgulaması amacıyla sunulmaktadır.</li>
-          <li>Bu çalışma yapay zeka desteği ile hazırlanmıştır.</li>
+          <li>Bu çalışma yapay zekâ desteği ile hazırlanmıştır.</li>
           <li>Veritabanı kayıtlarının bütün olarak kopyalanması, izinsiz yeniden yayımlanması veya ticari amaçlarla/izin dışı veri madenciliğiyle kullanılması yasaktır.</li>
           <li>Araştırmalarda kullanılan rivayet veya belge kayıtlarında ilgili papirüs künyesi ve çalışma açıkça kaynak gösterilmelidir.</li>
         </ul>
@@ -273,7 +274,7 @@
           <li><strong class="text-gray-900">Süzgeç ve sıralama:</strong> Sonuçlar belgeye ve rivayet türüne (merfû, mevkuf, maktû) göre daraltılabilir. Sonuçlar hadisin başına göre alfabetik ya da belge sırasına göre dizilebilir.</li>
           <li><strong class="text-gray-900">Rivayet ayrıntısı:</strong> “İncele & Paraleller” düğmesi isnadın papirüsteki okumasını, hadisin papirüsteki metnini, belge bilgilerini ve matbu kaynaklardaki paralelleri lafız ilişkisiyle birlikte gösterir. Bu pencerenin bağlantısı kopyalanabilir, yazdırılabilir veya PDF olarak kaydedilebilir.</li>
           <li><strong class="text-gray-900">Belgeler ve râviler:</strong> “Papirüs Belgeleri” sekmesinde her belgenin koleksiyonu, tarihi, neşri ve varsa dijital görüntüsü yer alır. “Râviler & Tabakât” sekmesinde papirüs isnadlarındaki râviler vefat tarihi, bölgesi ve geçtiği belgelerle listelenir; buradan doğrudan o râvinin rivayetlerine geçilebilir.</li>
-          <li><strong class="text-gray-900">Kontrol düzeyleri:</strong> Her rivayetin ne ölçüde kontrol edildiği belirtilir: 1, papirüs görüntüsüyle kontrol edildi; 2, neşri olmayan belgenin görüntüden okunması; 3, modern neşirden alındı (paralele göre düzeltilenler ayrıca belirtilir); 4, matbu neşirden aynen alındı ve görüntüyle karşılaştırılmadı. Kullanılan işaret ve kısaltmalar “İşaretler & Kısaltmalar” sekmesindedir.</li>
+          <li><strong class="text-gray-900">Kontrol düzeyleri:</strong> Her rivayetin ne ölçüde kontrol edildiği belirtilir: 1, papirüs görüntüsüyle kontrol edildi; 2, neşri olmayan belge görüntüden okundu; 3, modern neşirden alındı (paralele göre düzeltilenler ayrıca belirtilir); 4, matbu neşirden aynen alındı ve görüntüyle karşılaştırılmadı. Kullanılan işaret ve kısaltmalar “İşaretler & Kısaltmalar” sekmesindedir.</li>
           <li><strong class="text-gray-900">Paylaşım ve dil:</strong> Sayfanın adresi yaptığınız aramayı ve açtığınız rivayeti saklar; bu adresi paylaşarak aynı sonuca doğrudan ulaşılabilir. Arayüz Türkçe ve İngilizce kullanılabilir; Arapça metinler, özel adlar ve künyeler çevrilmez.</li>
           </ul>
         </div>
@@ -307,7 +308,7 @@
 
   <footer class="bg-[#211e19] text-stone-300 mt-10">
     <div class="max-w-7xl mx-auto px-4 py-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div><div class="text-sm font-semibold text-amber-100">Hadis Papirüsleri Veritabanı</div><p class="text-[11px] text-stone-400 mt-1">Erken dönem hadis yazılı tanıklarına yönelik dijital araştırma aracı</p><p class="text-[11px] text-stone-400 mt-1">Bu çalışma yapay zeka desteği ile hazırlanmıştır.</p></div>
+      <div><div class="text-sm font-semibold text-amber-100">Hadis Papirüsleri Veritabanı</div><p class="text-[11px] text-stone-400 mt-1">Erken dönem hadis yazılı tanıklarına yönelik dijital araştırma aracı</p><p class="text-[11px] text-stone-400 mt-1">Bu çalışma yapay zekâ desteği ile hazırlanmıştır.</p></div>
       <div class="md:text-right"><div class="text-[10px] uppercase tracking-[.18em] text-stone-500">Hazırlayan</div><div class="text-sm font-semibold text-amber-100">Prof. Dr. Hüseyin Akgün</div><div class="text-[10px] text-stone-500 mt-1">© <span id="footerYear"></span> · Akademik kullanım</div></div>
     </div>
   </footer>
@@ -338,6 +339,7 @@
   </div>
 
   <script>
+    const DB_YEAR = 2026;   // APA atfı için veritabanının yayın / son güncelleme yılı (güncellemede değiştirin)
     const CITE_URL = 'https://huseyinakgun71.github.io/hadis-papirusleri-arayuz/';
     const API_URL = 'https://script.google.com/macros/s/AKfycbxCjLFwvrygP546cQ5slL24bUY31t8GEFazC626a4EriTMrybvx6scRLAJqstehTaArSg/exec';
 
@@ -354,8 +356,8 @@
       '◈ Matbu kaynaklarla paralel tarama':'◈ Parallel search across printed sources',
       'Hadis papirüsleri için dijital rehber':'A digital guide to hadith papyri',
       'Matbu hadisten papirüse':'From printed hadith to papyrus',
-      'Akademik kullanım için yapay zeka desteği ile hazırlanmıştır':'Prepared with AI assistance for academic use',
-      'Bu çalışma yapay zeka desteği ile hazırlanmıştır.':'This work was prepared with AI assistance.',
+      'Akademik kullanım için yapay zekâ desteği ile hazırlanmıştır':'Prepared with AI assistance for academic use',
+      'Bu çalışma yapay zekâ desteği ile hazırlanmıştır.':'This work was prepared with AI assistance.',
       'Toplam Belge':'Total Documents',
       'Toplam Rivayet':'Total Reports',
       'Matbu Paralel ve Atıf Kaydı':'Printed Parallel & Citation Records',
@@ -509,7 +511,7 @@
       'Belgeler ve râviler:':'Documents and transmitters:',
       '“Papirüs Belgeleri” sekmesinde her belgenin koleksiyonu, tarihi, neşri ve varsa dijital görüntüsü yer alır. “Râviler & Tabakât” sekmesinde papirüs isnadlarındaki râviler vefat tarihi, bölgesi ve geçtiği belgelerle listelenir; buradan doğrudan o râvinin rivayetlerine geçilebilir.':'The “Papyrus Documents” tab gives each document\'s collection, date, edition, and, where available, digital image. The “Transmitters & Generations” tab lists the transmitters in the papyrus isnāds with their death dates, regions, and the documents in which they appear; from there you can go directly to that transmitter\'s reports.',
       'Kontrol düzeyleri:':'Verification levels:',
-      'Her rivayetin ne ölçüde kontrol edildiği belirtilir: 1, papirüs görüntüsüyle kontrol edildi; 2, neşri olmayan belgenin görüntüden okunması; 3, modern neşirden alındı (paralele göre düzeltilenler ayrıca belirtilir); 4, matbu neşirden aynen alındı ve görüntüyle karşılaştırılmadı. Kullanılan işaret ve kısaltmalar “İşaretler & Kısaltmalar” sekmesindedir.':'Each report states how far it has been verified: 1, checked against the papyrus image; 2, read from the image of an unedited document; 3, taken from a modern edition (readings corrected against a parallel are marked separately); 4, taken verbatim from a printed edition and not compared with the image. The symbols and abbreviations used are listed in the “Symbols & Abbreviations” tab.',
+      'Her rivayetin ne ölçüde kontrol edildiği belirtilir: 1, papirüs görüntüsüyle kontrol edildi; 2, neşri olmayan belge görüntüden okundu; 3, modern neşirden alındı (paralele göre düzeltilenler ayrıca belirtilir); 4, matbu neşirden aynen alındı ve görüntüyle karşılaştırılmadı. Kullanılan işaret ve kısaltmalar “İşaretler & Kısaltmalar” sekmesindedir.':'Each report states how far it has been verified: 1, checked against the papyrus image; 2, read from the image of an unedited document; 3, taken from a modern edition (readings corrected against a parallel are marked separately); 4, taken verbatim from a printed edition and not compared with the image. The symbols and abbreviations used are listed in the “Symbols & Abbreviations” tab.',
       'Paylaşım ve dil:':'Sharing and language:',
       'Sayfanın adresi yaptığınız aramayı ve açtığınız rivayeti saklar; bu adresi paylaşarak aynı sonuca doğrudan ulaşılabilir. Arayüz Türkçe ve İngilizce kullanılabilir; Arapça metinler, özel adlar ve künyeler çevrilmez.':'The page address keeps your search and the report you opened, so sharing it leads directly to the same result. The interface is available in Turkish and English; Arabic texts, proper names, and bibliographic data are not translated.',
       'Erken dönem hadis papirüsleri, isnad ağları ve matbu kaynaklardaki paraleller için akademik araştırma veritabanı.':'An academic research database of early hadith papyri, isnād networks, and parallels in printed sources.',
@@ -593,7 +595,7 @@
         node.childNodes.forEach(translateStaticNode);
       }
     }
-    function setLanguage(language) {
+    function setLanguage(language, persist = true) {
       currentLanguage = language === 'en' ? 'en' : 'tr';
       document.documentElement.lang = currentLanguage;
       document.title = currentLanguage === 'en' ? 'Hadith Papyri Database' : 'Hadis Papirüsleri Veritabanı';
@@ -604,7 +606,7 @@
       }
       translateStaticNode(document.body);
       document.getElementById('languageSelect').value = currentLanguage;
-      try { localStorage.setItem('hadithPapyriLanguage', currentLanguage); } catch (_) {}
+      if (persist) { try { localStorage.setItem('hadithPapyriLanguage', currentLanguage); } catch (_) {} }
       const date = document.getElementById('accessDate');
       if (date) date.textContent = new Date().toLocaleDateString(currentLanguage === 'en' ? 'en-GB' : 'tr-TR', { day:'numeric', month:'long', year:'numeric' });
       const accessLabel = document.getElementById('accessLabel');
@@ -660,7 +662,7 @@
 
     function getAboutCitations() {
       const now = new Date();
-      const year = now.getFullYear();
+      const year = DB_YEAR;
       const accessDateStr = now.toLocaleDateString(currentLanguage === 'en' ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
       if (currentLanguage === 'en') {
         return {
@@ -735,7 +737,9 @@
     // Sorguyu sunucuya göndermeden önce temizler: hareke/tatvil siler, fazla boşlukları teke indirir.
     function cleanQuery(text) {
       return String(text ?? '')
-        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/ی/g, 'ي')
+        .replace(/ک/g, 'ك')
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -743,14 +747,15 @@
     function toArabicSkeleton(text) {
       if (!text) return '';
       return String(text)
-        .replace(/[ً-ٰٟ]/g, '')
+        .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
         .replace(/ـ/g, '')
         .replace(/[\[\]\(\)\{\}<>«»"“”'؟?\\*~○]/g, '')
         .replace(/[،؛\.,!:\-—–…\/|∗†‡]/g, ' ')
         .replace(/[أإآاٱء]/g, '')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
-        .replace(/ى/g, 'ي')
+        .replace(/[ىی]/g, 'ي')
+        .replace(/ک/g, 'ك')
         .replace(/ة/g, 'ه')
         .replace(/\s+/g, ' ')
         .trim();
@@ -781,8 +786,12 @@
       }
     }
     function showAlert(key, type = 'warn', opts = {}) {
-      lastAlertState = { key, type, vars: opts.vars || null, err: opts.err || null };
+      lastAlertState = { key, type, vars: opts.vars || null, err: opts.err || null, scope: opts.scope || null };
       renderAlertBox();
+    }
+    function hideSearchAlert() {
+      if (lastAlertState && lastAlertState.scope === 'stats') return;
+      hideAlert();
     }
     function hideAlert() {
       lastAlertState = null;
@@ -941,7 +950,7 @@
           belgeSehir.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(sec)}">${escapeHtml(sec)}</option>`);
         });
       } catch (err) {
-        showAlert('Veriler yüklenemedi: {message}', 'warn', { err });
+        showAlert('Veriler yüklenemedi: {message}', 'warn', { err, scope: 'stats' });
       }
     }
 
@@ -1121,7 +1130,7 @@
             <div class="bg-white p-8 rounded-xl border border-amber-200 text-center text-gray-500">
               ${t('Aramanızla eşleşen papirüs rivayeti bulunamadı. Daha kısa bir ibare (2-3 kelime) veya farklı bir anahtar kelime deneyin.')}
             </div>`;
-          hideAlert();
+          hideSearchAlert();
           return;
         }
 
@@ -1135,12 +1144,12 @@
           runHadisBul(p);
           document.getElementById('hadisBulAnchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-        hideAlert();
+        hideSearchAlert();
       } catch (err) {
         if (err?.isCancelled || seq !== searchSeq) return;
         container.setAttribute('aria-busy','false');
         countEl.textContent = t('Sorgu yapılamadı.');
-        container.innerHTML = `<div class="bg-white p-6 rounded-xl border border-red-200 text-red-700 text-sm">${escapeHtml(formatErrorMessage(err))}</div>`;
+        container.innerHTML = `<div class="bg-white p-6 rounded-xl border border-red-200">${errorWithRetry(err, 'retry-hadisBul')}</div>`;
       } finally {
         if (activeSearchController === controller) activeSearchController = null;
       }
@@ -1364,6 +1373,7 @@
       const id = e.target && e.target.id;
       if (id === 'retry-belgeler') { loadedTabs.belgeler = true; renderBelgeler(); }
       else if (id === 'retry-raviler') { loadedTabs.raviler = true; renderRaviler(); }
+      else if (id === 'retry-hadisBul') { runHadisBul(currentPage || 1); }
       else if (id === 'retry-kilavuz') { loadedTabs.kilavuz = true; renderKilavuz(); }
     });
 
@@ -1621,7 +1631,7 @@
     (function initFromUrl() {
       const p = new URLSearchParams(location.search);
       const lang = p.get('lang');
-      if ((lang === 'en' || lang === 'tr') && lang !== currentLanguage) setLanguage(lang);
+      if ((lang === 'en' || lang === 'tr') && lang !== currentLanguage) setLanguage(lang, false);
 
       const tab = p.get('tab');
       const q = p.get('q') || '';
