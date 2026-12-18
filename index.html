@@ -370,8 +370,8 @@
       'ℹ️ İşaretler & Kısaltmalar':'ℹ️ Symbols & Abbreviations',
       '📌 Atıf & Kullanım Koşulları':'📌 Citation & Terms of Use',
       'Hadis Metni, İsnad veya İbare Sorgulama':'Search Hadith Text, Isnād, or Phrase',
-      'Matbu bir hadisten 2-5 kelimelik Arapça ibare yapıştırın (hareke, hemze, elif ve noktalama otomatik temizlenerek iskelet üzerinden aranır) veya Türkçe konu / râvi adı / rivayet kodu yazın.':'Paste a 2–5-word Arabic phrase from a printed hadith (diacritics, hamza, alif, and punctuation are automatically normalized for searching), or enter a topic, transmitter name, or report code.',
-      'Arapça ibare (örn: من أحب أن يبسط) veya Türkçe kelime / kod...':'Arabic phrase (e.g. من أحب أن يبسط), keyword, or code...',
+      'Matbu bir hadisten 2-5 kelimelik Arapça ibare yapıştırın (hareke, hemze, elif ve noktalama otomatik temizlenerek iskelet üzerinden aranır) veya Türkçe konu / râvi adı / rivayet kodu yazın.':'Paste a 2–5-word Arabic phrase from a printed hadith (diacritics, hamza, alif, and punctuation are automatically normalized for searching), or enter a topic in Turkish (e.g. Sıla-i rahim), a transmitter name, or a report code.',
+      'Arapça ibare (örn: من أحب أن يبسط) veya Türkçe kelime / kod...':'Arabic phrase (e.g. من أحب أن يبسط), Turkish keyword, or code...',
       'Temizle':'Clear',
       'Tüm Belgeler':'All Documents',
       'Tüm Türler':'All Types',
@@ -382,7 +382,7 @@
       'Sıfırla':'Reset',
       'Arama İskeleti:':'Search Skeleton:',
       'Örnek aramalar:':'Example searches:',
-      'Sıla-i rahim':'Maintaining family ties',
+      'Sıla-i rahim':'Sıla-i rahim (family ties)',
       'Sorgu bekleniyor...':'Waiting for a search...',
       'Sıralama:':'Sort:',
       'Sıralama ölçütü':'Sort order',
@@ -503,7 +503,7 @@
       'Neşirlerdeki bazı okumalar paralel rivayetlere veya papirüs görüntüsüne bakılarak düzeltilmiş, nâşirlerin tespit etmediği paraleller de kayda geçirilmiştir. Bu düzeltmeler ilgili kaydın “Araştırma Notu” bölümünde gerekçesiyle belirtilir; okuması paralele göre düzeltilen ve görüntüyle karşılaştırılmayan kayıtlar ayrıca kontrol düzeyinde “paralele göre düzeltmeli” olarak işaretlenir. Bir okumanın belge görüntüsüne mi, paralel rivayete mi dayandığı bu notlardan anlaşılır.':'Readings in some editions have been corrected on the basis of parallel reports or the papyrus image, and parallels that the editors did not identify have also been recorded. These corrections are explained, with their grounds, in the “Research Note” of the relevant record; records whose reading was corrected against a parallel and not compared with the image are additionally marked in the verification level (“paralele göre düzeltmeli”, corrected against a parallel). The notes show whether a reading rests on the document image or on a parallel report.',
       'Nasıl Kullanılır?':'How to Use It',
       'Hadis Sorgula:':'Search Hadith:',
-      'Matbu bir hadisten iki-beş kelimelik Arapça bir ibare yazın. Hareke, hemze, elif ve noktalama farkları yok sayılır. İbare bitişik geçmiyor ama bütün kelimeler aynı metinde bulunuyorsa sonuç “kelime eşleşmesi” etiketiyle gelir. Türkçe konu, râvi adı veya rivayet koduyla da arama yapılabilir.':'Enter an Arabic phrase of two to five words from a printed hadith. Differences in vowel marks, hamza, alif, and punctuation are ignored. If the words do not occur consecutively but all appear in the same text, the result is labelled “word match”. You can also search by topic, transmitter name, or report code.',
+      'Matbu bir hadisten iki-beş kelimelik Arapça bir ibare yazın. Hareke, hemze, elif ve noktalama farkları yok sayılır. İbare bitişik geçmiyor ama bütün kelimeler aynı metinde bulunuyorsa sonuç “kelime eşleşmesi” etiketiyle gelir. Türkçe konu, râvi adı veya rivayet koduyla da arama yapılabilir.':'Enter an Arabic phrase of two to five words from a printed hadith. Differences in vowel marks, hamza, alif, and punctuation are ignored. If the words do not occur consecutively but all appear in the same text, the result is labelled “word match”. You can also search by topic (topics are recorded in Turkish), transmitter name, or report code.',
       'Süzgeç ve sıralama:':'Filters and sorting:',
       'Sonuçlar belgeye ve rivayet türüne (merfû, mevkuf, maktû) göre daraltılabilir. Sonuçlar hadisin başına göre alfabetik ya da belge sırasına göre dizilebilir.':'Results can be narrowed by document and by report type (marfūʿ, mawqūf, maqṭūʿ). They can be sorted alphabetically by the hadith\'s opening words or in document order.',
       'Rivayet ayrıntısı:':'Report details:',
@@ -749,8 +749,8 @@
       return String(text)
         .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
         .replace(/ـ/g, '')
-        .replace(/[\[\]\(\)\{\}<>«»"“”'؟?\\*~○]/g, '')
-        .replace(/[،؛\.,!:\-—–…\/|∗†‡]/g, ' ')
+        .replace(/[\[\]\(\)\{\}<>˹˺⸢⸣«»"“”'\\*~○]/g, '')
+        .replace(/[،؛؟\?\.,!:\-—–…\/|∗†‡]/g, ' ')
         .replace(/[أإآاٱء]/g, '')
         .replace(/ؤ/g, 'و')
         .replace(/ئ/g, 'ي')
