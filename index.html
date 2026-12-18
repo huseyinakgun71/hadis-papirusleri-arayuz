@@ -659,6 +659,7 @@
     const SEARCH_DEBOUNCE_MS = 600; // Yazma bitince sorgu gönderilmeden önce beklenen süre
 
     let searchTimer = null;
+    let raviFilter = '';   // Râviler sekmesinden gelinen aramada standart ad; kutu elle değişince düşer
     let searchSeq = 0;
     let activeSearchController = null;
     let copyFeedbackTimer = null;
@@ -922,7 +923,8 @@
       const put = (k, v) => { if (v) p.set(k, v); };
       if (tab !== 'hadisBul') p.set('tab', tab);
       if (tab === 'hadisBul') {
-        put('q', hadisBulInput.value.trim());
+        if (raviFilter && hadisBulInput.value.trim() === raviFilter) put('ravi', raviFilter);
+        else put('q', hadisBulInput.value.trim());
         put('belge', document.getElementById('hadisBulBelgeFilter').value);
         put('tur', document.getElementById('hadisBulTurFilter').value);
         put('sirala', document.getElementById('hadisBulSort').value);
@@ -1004,6 +1006,7 @@
     }
 
     hadisBulInput.addEventListener('input', () => {
+      raviFilter = '';
       const q = hadisBulInput.value.trim();
       clearHadisBul.classList.toggle('hidden', !q);
       updateSkeleton(q);
@@ -1015,6 +1018,7 @@
     });
 
     clearHadisBul.addEventListener('click', () => {
+      raviFilter = '';
       hadisBulInput.value = '';
       clearHadisBul.classList.add('hidden');
       updateSkeleton('');
@@ -1026,6 +1030,7 @@
     document.getElementById('hadisBulTurFilter').addEventListener('change', () => runHadisBul(1));
     document.getElementById('hadisBulSort').addEventListener('change', () => runHadisBul(1));
     document.getElementById('resetFilters').addEventListener('click', () => {
+      raviFilter = '';
       hadisBulInput.value = '';
       clearHadisBul.classList.add('hidden');
       document.getElementById('hadisBulBelgeFilter').value = '';
@@ -1037,6 +1042,7 @@
 
     document.querySelectorAll('.sample-query').forEach(btn => {
       btn.addEventListener('click', () => {
+        raviFilter = '';
         hadisBulInput.value = btn.dataset.q;
         clearHadisBul.classList.remove('hidden');
         updateSkeleton(btn.dataset.q);
@@ -1110,7 +1116,9 @@
       loadedTabs.hadisBul = true;
       currentPage = page;
       const seq = ++searchSeq;
-      const q = cleanQuery(hadisBulInput.value);
+      const raviMode = !!raviFilter && hadisBulInput.value.trim() === raviFilter;
+      const q = raviMode ? '' : cleanQuery(hadisBulInput.value);
+      const ravi = raviMode ? raviFilter : '';
       const belge = document.getElementById('hadisBulBelgeFilter').value;
       const tur = document.getElementById('hadisBulTurFilter').value;
       const sirala = document.getElementById('hadisBulSort').value;
@@ -1125,7 +1133,7 @@
       pager.innerHTML = '';
 
       try {
-        const data = await fetchPage({ action: 'search', q, belge, tur, sirala }, page, { signal: controller.signal });
+        const data = await fetchPage({ action: 'search', q, ravi, belge, tur, sirala }, page, { signal: controller.signal });
         if (seq !== searchSeq) return; // daha yeni bir sorgu başlatıldı
 
         const matches = data.items || [];
@@ -1302,6 +1310,7 @@
 
     function filterByBelge(belgeKodu) {
       clearTimeout(searchTimer);
+      raviFilter = '';
       hadisBulInput.value = '';
       clearHadisBul.classList.add('hidden');
       document.getElementById('hadisBulTurFilter').value = '';
@@ -1323,6 +1332,7 @@
       loadedTabs.hadisBul = true;
       document.querySelector('[data-tab="hadisBul"]').click();
       hadisBulInput.value = btn.dataset.ravi;
+      raviFilter = btn.dataset.ravi;
       clearHadisBul.classList.remove('hidden');
       document.getElementById('hadisBulBelgeFilter').value = '';
       document.getElementById('hadisBulTurFilter').value = '';
@@ -1666,9 +1676,11 @@
       } else if (tab === 'raviler') {
         document.getElementById('raviSearch').value = q;
       } else {
-        hadisBulInput.value = q;
-        clearHadisBul.classList.toggle('hidden', !q);
-        updateSkeleton(q);
+        const raviQ = (p.get('ravi') || '').trim();
+        if (raviQ) { raviFilter = raviQ; hadisBulInput.value = raviQ; }
+        else hadisBulInput.value = q;
+        clearHadisBul.classList.toggle('hidden', !hadisBulInput.value);
+        updateSkeleton(hadisBulInput.value);
         ensureOption(document.getElementById('hadisBulBelgeFilter'), p.get('belge'));
         const tur = p.get('tur');
         if (['M', 'Mv', 'Mk'].includes(tur)) document.getElementById('hadisBulTurFilter').value = tur;
