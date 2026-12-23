@@ -28,6 +28,8 @@ Atıfta, arayüzün yanı sıra kullandığınız kaydın belge veya rivayet kod
 
 > Hüseyin Akgün, *Hadis Papirüsleri Veri Tabanı* (web sorgu arayüzü, erişim [gün ay yıl]), https://huseyinakgun71.github.io/hadis-papirusleri-arayuz/.
 
+Veri tabanının 10 Aralık 2026 hâlinin kalıcı kaydı: https://doi.org/10.5281/zenodo.25018051
+
 Kayıtların bütün olarak kopyalanması, izinsiz yeniden yayımlanması ve ticari amaçlarla veya izin dışı veri madenciliğiyle kullanılması yasaktır. Ayrıntılar için arayüzdeki **Atıf & Kullanım Koşulları** sekmesine bakın.
 
 ### Yapay zekâ kullanımı
@@ -55,6 +57,8 @@ Each report states a **verification level**: 1, checked against the papyrus imag
 When citing an individual record, include the document or report identifier and the relevant edition alongside the database citation.
 
 > Hüseyin Akgün, *Hadith Papyri Database* (web search interface, accessed [day month year]), https://huseyinakgun71.github.io/hadis-papirusleri-arayuz/.
+
+Permanent record of the database as of 10 December 2026: https://doi.org/10.5281/zenodo.25018051
 
 Copying the records in their entirety, republishing them without permission, or using them commercially or for unauthorized data mining is prohibited. See the interface's **Citation & Terms of Use** tab for further details.
 
