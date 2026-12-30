@@ -121,6 +121,8 @@
       </div>
     </div>
 
+    <p id="dbUpdated" class="hidden text-xs text-stone-500 text-right"></p>
+
     <nav aria-label="Veri tabanı bölümleri" class="bg-white rounded-xl border border-amber-200/80 shadow-sm overflow-x-auto flex">
       <button type="button" aria-current="page" data-tab="hadisBul" class="tab-btn tab-active px-5 py-3.5 text-sm whitespace-nowrap transition">🔍 Hadis Sorgula</button>
       <button type="button" data-tab="belgeler" class="tab-btn px-5 py-3.5 text-sm text-gray-600 hover:bg-amber-50 whitespace-nowrap transition">🏺 Papirüs Belgeleri</button>
@@ -341,6 +343,18 @@
   </div>
 
   <script>
+    // Veri tabanının son güncelleme tarihi: "Kaynaklar ve kodlar" sayfasındaki "Son güncelleme" satırından gelir (31.12.2026 biçiminde).
+    let dbUpdatedRaw = '';
+    function renderDbUpdated() {
+      const el = document.getElementById('dbUpdated');
+      if (!el) return;
+      const v = String(dbUpdatedRaw || '').trim();
+      const tr = v.match(/^(\d{1,2})[.\/](\d{1,2})[.\/](\d{4})$/), iso = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const d = tr ? new Date(+tr[3], +tr[2] - 1, +tr[1]) : iso ? new Date(+iso[1], +iso[2] - 1, +iso[3]) : null;
+      el.classList.toggle('hidden', !d);
+      const en = currentLanguage === 'en';
+      el.textContent = d ? (en ? 'Last updated: ' : 'Son güncelleme: ') + d.toLocaleDateString(en ? 'en-GB' : 'tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    }
     const DB_YEAR = 2026;   // APA atfı için veri tabanının yayın / son güncelleme yılı (güncellemede değiştirin)
     const CITE_URL = 'https://huseyinakgun71.github.io/hadis-papirusleri-arayuz/';
     const API_URL = 'https://script.google.com/macros/s/AKfycbxCjLFwvrygP546cQ5slL24bUY31t8GEFazC626a4EriTMrybvx6scRLAJqstehTaArSg/exec';
@@ -566,7 +580,7 @@
       return `${total} ${noun} • ${from}–${to} arası gösteriliyor (Sayfa ${page}/${totalPages})`;
     }
     // Statik HTML etiketlerini çevirirken dinamik veri ve durum alanlarına dokunulmaz.
-    const DYNAMIC_SELECTOR = '#alertBox,#hadisBulCount,#hadisBulResults,#hadisBulPager,#belgelerCount,#belgelerGrid,#belgelerPager,#ravilerCount,#ravilerGrid,#ravilerPager,#kilavuzTableBody,#modalBody,#modalTitle,#modalBelgeBadge,#copyLinkBtn,#copyFallbackInput,#accessLabel,#accessDate,#citeUrl,#skeletonPreview,#aboutCiteIsnad,#aboutCiteApa,#copyIsnadBtn,#copyApaBtn,#aboutCiteFallbackInput';
+    const DYNAMIC_SELECTOR = '#dbUpdated, #alertBox,#hadisBulCount,#hadisBulResults,#hadisBulPager,#belgelerCount,#belgelerGrid,#belgelerPager,#ravilerCount,#ravilerGrid,#ravilerPager,#kilavuzTableBody,#modalBody,#modalTitle,#modalBelgeBadge,#copyLinkBtn,#copyFallbackInput,#accessLabel,#accessDate,#citeUrl,#skeletonPreview,#aboutCiteIsnad,#aboutCiteApa,#copyIsnadBtn,#copyApaBtn,#aboutCiteFallbackInput';
     const originalTextNodes = new WeakMap();
     const originalAttributes = new WeakMap();
     let currentLanguage = 'tr';
@@ -624,6 +638,7 @@
       const citeUrl = document.getElementById('citeUrl');
       if (citeUrl) citeUrl.textContent = CITE_URL;
       renderAboutCitations();
+      renderDbUpdated();
       const copyBtn = document.getElementById('copyLinkBtn');
       if (copyBtn) {
         clearTimeout(copyFeedbackTimer);
@@ -961,6 +976,8 @@
         document.getElementById('statParaleller').textContent = s.paraleller ?? '—';
         document.getElementById('statRaviler').textContent = s.raviler ?? '—';
         document.getElementById('statKontrol').textContent = s.kontrolEdilen ?? '—';
+        dbUpdatedRaw = data.sonGuncelleme || '';
+        renderDbUpdated();
 
         const hbBelge = document.getElementById('hadisBulBelgeFilter');
         (data.belgeKodlari || []).forEach(c => {
